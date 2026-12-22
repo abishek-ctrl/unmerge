@@ -6,6 +6,7 @@ diff     difference of the ordered integers
 
 from __future__ import annotations
 
+import math
 import struct
 from dataclasses import dataclass, field
 
@@ -68,6 +69,80 @@ def _unpack_diff(p: Packed, base: np.ndarray, base_dtype: str, dtype: str) -> np
         x, n = _based(base[s], base_dtype, dtype)
         out.append(unordered(n + coder.decode(part, _size_class(x), 32), dtype))
     return np.concatenate(out)
+
+
+# ---- low rank ----------------------------------------------------------------------------------
+
+
+@dataclass
+class Factors:
+    """B and A as integers times powers of two, one power per direction."""
+
+    b: np.ndarray
+    a: np.ndarray
+    pb: np.ndarray
+    pa: np.ndarray
+
+    def exact(self) -> bool:
+        """Is every partial sum of the product an integer below 2^53, whatever the order?"""
+        low = int((self.pb + self.pa).min())
+        w = np.ldexp(1.0, self.pb + self.pa - low)
+        most = (np.abs(self.b).max(0) * np.abs(self.a).max(1) * w).sum()
+        return bool(most < 2.0**52)
+
+    def product(self) -> np.ndarray:
+        """B A in float64. Exact, so it is the same with any BLAS, order or thread count."""
+        return np.ldexp(self.b.astype(np.float64), self.pb) @ np.ldexp(
+            self.a.astype(np.float64), self.pa[:, None]
+        )
+
+    def bits(self) -> float:
+        """Rough size when stored."""
+        total = 0.0
+        for v, axis in ((self.b, 0), (self.a, 1)):
+            total += (np.log2(np.maximum(v.std(axis), 0.3)) + 2.1).sum() * v.shape[axis]
+        return float(total)
+
+
+def quantise(B: np.ndarray, A: np.ndarray, error: float) -> Factors:
+    """Round balanced factors so that each side adds about `error` / sqrt(2) to the product.
+
+    Bits are spent where they matter: a direction with a large partner gets finer steps.
+    """
+    r, m, n = B.shape[1], B.shape[0], A.shape[1]
+    # an error d in column j of B becomes d * |a_j| / sqrt(n) per entry of the product
+    ga, gb = np.sqrt((A**2).mean(1)), np.sqrt((B**2).mean(0))
+    share_b, share_a = math.sqrt(m / (m + n)), math.sqrt(n / (m + n))
+    unit = error * math.sqrt(12 / r)
+    pb = np.floor(np.log2(unit * share_b / np.maximum(ga, 1e-30)) + 0.5).astype(np.int64)
+    pa = np.floor(np.log2(unit * share_a / np.maximum(gb, 1e-30)) + 0.5).astype(np.int64)
+    b = np.rint(np.ldexp(B, -pb)).astype(np.int64)
+    a = np.rint(np.ldexp(A, -pa[:, None])).astype(np.int64)
+    return Factors(b, a, pb, pa)
+
+
+def _spread(v: np.ndarray, axis: int) -> np.ndarray:
+    return np.clip(np.ceil(2 * np.log2(np.sqrt((v**2.0).mean(axis)) + 1)), 0, 63).astype(np.int64)
+
+
+def _pack_factors(f: Factors) -> list[bytes]:
+    r = len(f.pb)
+    cb, ca = _spread(f.b, 0), _spread(f.a, 1)
+    head = np.concatenate([f.pb, f.pa, cb, ca]).astype("<i2").tobytes()
+    return [
+        struct.pack("<I", r) + head,
+        coder.encode(f.b.T, np.repeat(cb, f.b.shape[0]), 64),
+        coder.encode(f.a, np.repeat(ca, f.a.shape[1]), 64),
+    ]
+
+
+def _unpack_factors(parts: list[memoryview], shape: tuple[int, int]) -> Factors:
+    m, n = shape
+    r = struct.unpack_from("<I", parts[0])[0]
+    pb, pa, cb, ca = np.frombuffer(parts[0], "<i2", offset=4).astype(np.int64).reshape(4, r)
+    b = coder.decode(parts[1], np.repeat(cb, m), 64).reshape(r, m).T
+    a = coder.decode(parts[2], np.repeat(ca, n), 64).reshape(r, n)
+    return Factors(b, a, pb, pa)
 
 
 # ---- one tensor --------------------------------------------------------------------------------

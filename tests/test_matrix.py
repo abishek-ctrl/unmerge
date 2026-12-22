@@ -48,6 +48,15 @@ def test_random_patterns():
         assert same(matrix.pack(base, dtype, ft, dtype), base, ft, dtype, dtype)
 
 
+def test_products_that_could_round_are_refused():
+    ones = np.ones((4, 2), np.int64)
+    zero = np.zeros(2, np.int64)
+    assert matrix.Factors(ones << 25, ones.T << 25, zero, zero).exact()
+    assert not matrix.Factors(ones << 26, ones.T << 26, zero, zero).exact()
+    # small numbers, but the two directions lie too far apart for one float64
+    assert not matrix.Factors(ones, ones.T, np.array([0, 60]), zero).exact()
+
+
 def test_nan_in_the_base_never_reaches_the_arithmetic():
     base = np.array([0x7FC0, 0x7F80, 0xFF80, 0x3C00], np.uint16)
     x, n = matrix._based(base, "BF16", "F16")
