@@ -94,6 +94,20 @@ def test_resized_vocabulary_new_tensors_and_integers(folders, tmp_path):
     assert back.read_bytes() == (tmp_path / "m" / "model.safetensors").read_bytes()
 
 
+def test_adapter_is_the_one_that_was_merged(folders, tmp_path):
+    from peft import PeftModel
+
+    root, truth = folders
+    unmerge.pack(root / "base", root / "tuned", tmp_path / "m.unmerge")
+    info = unmerge.export(tmp_path / "m.unmerge", tmp_path / "adapter")
+    assert info == {"modules": 6, "ranks": [4], "left_out": []}
+    base = LlamaForCausalLM.from_pretrained(root / "base", dtype=torch.float32)
+    peft = PeftModel.from_pretrained(base, tmp_path / "adapter")
+    for name, want in truth.items():
+        got = peft.base_model.model.get_submodule(name).get_delta_weight("default")
+        assert (got - want).abs().mean() < 0.05 * want.abs().mean()
+
+
 def test_unpacking_needs_no_torch(folders, tmp_path):
     import subprocess
     import sys
@@ -148,3 +162,27 @@ def test_bytes_that_no_tensor_owns_are_refused(tmp_path):
         (tmp_path / "x").write_bytes(struct.pack("<Q", len(head)) + head + bytes(size))
         with pytest.raises(ValueError):
             TensorFile(tmp_path / "x")
+
+
+def test_adapter_with_mixed_ranks(folders, tmp_path):
+    from peft import PeftModel
+
+    root, _ = folders
+    t = load_file(root / "base" / "model.safetensors")
+    gen = torch.Generator().manual_seed(0)
+    truth = {}
+    for i, rank in ((0, 2), (1, 5)):
+        for part in ("gate_proj", "up_proj")[: 2 - i]:
+            name = f"model.layers.{i}.mlp.{part}"
+            truth[name] = (
+                1e-3 * torch.randn(256, rank, generator=gen) @ torch.randn(rank, 128, generator=gen)
+            )
+            t[name + ".weight"] = (t[name + ".weight"].float() + truth[name]).bfloat16()
+    save_file(t, tmp_path / "new.safetensors", {"format": "pt"})
+    unmerge.pack(root / "base", tmp_path / "new.safetensors", tmp_path / "x")
+    assert unmerge.export(tmp_path / "x", tmp_path / "ad")["ranks"] == [2, 5]
+    base = LlamaForCausalLM.from_pretrained(root / "base", dtype=torch.float32)
+    peft = PeftModel.from_pretrained(base, tmp_path / "ad")
+    for name, want in truth.items():
+        got = peft.base_model.model.get_submodule(name).get_delta_weight("default")
+        assert (got - want).abs().mean() < 0.1 * want.abs().mean()
