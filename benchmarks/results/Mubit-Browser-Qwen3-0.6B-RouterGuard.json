@@ -1,0 +1,34 @@
+{
+ "model": "MubitLabs/Mubit-Browser-Qwen3-0.6B-RouterGuard",
+ "device": "mps",
+ "bytes": 1192135096,
+ "pack_s": 217.7,
+ "packed": 32907286,
+ "unpack_s": 45.1,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 114,
+   "raw": 311296000,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 196,
+   "raw": 880803840,
+   "packed": 32888933
+  }
+ },
+ "ranks": {
+  "32": 196
+ },
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 686665658,
+ "xor_zstd": 336753671,
+ "ordered_diff": 240674854,
+ "rivals_s": 47.2,
+ "svd_over_fit": 1.489,
+ "wrong_svd": 0.1516,
+ "wrong_fit": 0.0569
+}

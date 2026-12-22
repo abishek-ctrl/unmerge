@@ -1,0 +1,39 @@
+{
+ "model": "sengtha/Qwen3-0.6B-khm-ft3",
+ "device": "mps",
+ "bytes": 948078864,
+ "pack_s": 221.0,
+ "packed": 75931957,
+ "unpack_s": 48.7,
+ "identical": true,
+ "modes": {
+  "diff": {
+   "tensors": 1,
+   "raw": 67108864,
+   "packed": 53869947
+  },
+  "same": {
+   "tensors": 113,
+   "raw": 131072,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 196,
+   "raw": 880803840,
+   "packed": 22043843
+  }
+ },
+ "ranks": {
+  "16": 196
+ },
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 737819247,
+ "xor_zstd": 518648357,
+ "ordered_diff": 433004807,
+ "rivals_s": 47.7,
+ "svd_over_fit": 1.711,
+ "wrong_svd": 0.1171,
+ "wrong_fit": 0.0312
+}

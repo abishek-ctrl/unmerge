@@ -1,0 +1,29 @@
+{
+ "model": "kaushik-harsh-99/Math-Instruct-v1",
+ "device": "mps",
+ "bytes": 1192135096,
+ "pack_s": 168.7,
+ "packed": 596295632,
+ "unpack_s": 51.4,
+ "identical": true,
+ "modes": {
+  "diff": {
+   "tensors": 303,
+   "raw": 1192085504,
+   "packed": 596279898
+  },
+  "same": {
+   "tensors": 7,
+   "raw": 14336,
+   "packed": 0
+  }
+ },
+ "ranks": {},
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 921181697,
+ "xor_zstd": 701142962,
+ "ordered_diff": 596279914,
+ "rivals_s": 60.7
+}

@@ -1,0 +1,38 @@
+{
+ "model": "McK41/vesta-2.2",
+ "device": "mps",
+ "bytes": 988097824,
+ "pack_s": 185.7,
+ "packed": 30771539,
+ "unpack_s": 32.3,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 122,
+   "raw": 272412416,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 168,
+   "raw": 715653120,
+   "packed": 30754662
+  }
+ },
+ "ranks": {
+  "31": 1,
+  "32": 163,
+  "33": 1,
+  "34": 2,
+  "35": 1
+ },
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 554021954,
+ "xor_zstd": 332376547,
+ "ordered_diff": 258621456,
+ "rivals_s": 30.3,
+ "svd_over_fit": 1.439,
+ "wrong_svd": 0.1963,
+ "wrong_fit": 0.0852
+}

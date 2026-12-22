@@ -1,0 +1,29 @@
+{
+ "model": "faridbagheri/qwen3-0.6b-masakhapos-yoruba-full-ft",
+ "device": "mps",
+ "bytes": 1192135096,
+ "pack_s": 296.2,
+ "packed": 92278488,
+ "unpack_s": 44.5,
+ "identical": true,
+ "modes": {
+  "diff": {
+   "tensors": 265,
+   "raw": 1192034560,
+   "packed": 92263143
+  },
+  "same": {
+   "tensors": 45,
+   "raw": 65280,
+   "packed": 0
+  }
+ },
+ "ranks": {},
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 921664162,
+ "xor_zstd": 190680138,
+ "ordered_diff": 92263159,
+ "rivals_s": 52.1
+}

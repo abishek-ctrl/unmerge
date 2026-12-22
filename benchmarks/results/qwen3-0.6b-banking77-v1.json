@@ -1,0 +1,35 @@
+{
+ "model": "ipartzix/qwen3-0.6b-banking77-v1",
+ "device": "mps",
+ "bytes": 1192134784,
+ "pack_s": 204.9,
+ "packed": 22698021,
+ "unpack_s": 46.7,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 114,
+   "raw": 311296000,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 196,
+   "raw": 880803840,
+   "packed": 22679789
+  }
+ },
+ "ranks": {
+  "16": 194,
+  "17": 2
+ },
+ "dtypes": [
+  "F16"
+ ],
+ "zstd": 812177827,
+ "xor_zstd": 561980814,
+ "ordered_diff": 463463152,
+ "rivals_s": 45.8,
+ "svd_over_fit": 1.709,
+ "wrong_svd": 0.1166,
+ "wrong_fit": 0.0268
+}

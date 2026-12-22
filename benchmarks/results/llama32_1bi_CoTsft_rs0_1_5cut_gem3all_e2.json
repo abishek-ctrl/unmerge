@@ -1,0 +1,34 @@
+{
+ "model": "Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2",
+ "device": "mps",
+ "bytes": 2471645608,
+ "pack_s": 304.8,
+ "packed": 28550857,
+ "unpack_s": 61.2,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 34,
+   "raw": 525471744,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 112,
+   "raw": 1946157056,
+   "packed": 28541380
+  }
+ },
+ "ranks": {
+  "16": 112
+ },
+ "dtypes": [
+  "BF16"
+ ],
+ "zstd": 1492416869,
+ "xor_zstd": 1226132868,
+ "ordered_diff": 1072129040,
+ "rivals_s": 112.0,
+ "svd_over_fit": 2.085,
+ "wrong_svd": 0.1031,
+ "wrong_fit": 0.0208
+}

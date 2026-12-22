@@ -1,0 +1,37 @@
+{
+ "model": "Nanthasit/sakthai-context-0.5b-merged-v8",
+ "device": "mps",
+ "bytes": 988097536,
+ "pack_s": 169.9,
+ "packed": 20607311,
+ "unpack_s": 33.2,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 122,
+   "raw": 272412416,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 168,
+   "raw": 715653120,
+   "packed": 20590495
+  }
+ },
+ "ranks": {
+  "16": 163,
+  "17": 2,
+  "19": 2,
+  "20": 1
+ },
+ "dtypes": [
+  "F16"
+ ],
+ "zstd": 659679793,
+ "xor_zstd": 523251740,
+ "ordered_diff": 453345743,
+ "rivals_s": 41.9,
+ "svd_over_fit": 1.701,
+ "wrong_svd": 0.1497,
+ "wrong_fit": 0.037
+}
