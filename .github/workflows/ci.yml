@@ -1,0 +1,13 @@
+# Manual only: start it from the Actions tab (Run workflow). No automatic runs on push or PR.
+name: ci
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -q
