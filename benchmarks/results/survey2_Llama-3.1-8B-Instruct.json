@@ -1,0 +1,689 @@
+{
+ "base": "meta-llama/Llama-3.1-8B-Instruct",
+ "listed": 1169,
+ "read": [
+  {
+   "model": "promotion/Llama-3.1-8B-SafeRLHF-NBPO-beta0.5",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "alifaheem94/Llama-3.1-8B-Instruct_p_en_q_ru",
+   "self_attn": {
+    "kind": "other",
+    "rank": 2,
+    "changed": 0.214,
+    "wrong": 0.1854
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 4,
+    "changed": 0.233,
+    "wrong": 0.1918
+   }
+  },
+  {
+   "model": "WWTCyberLab/ablated-llama-8b-leaguecoin",
+   "self_attn": {
+    "kind": "low",
+    "rank": 29,
+    "changed": 0.914,
+    "wrong": 0.151
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "wayne-SFT/Llama-3.1-8B-Instruct-SFT-WebShop",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "idopinto/Wonda-Llama3.1-8B-Instruct-V0-e3",
+   "self_attn": {
+    "kind": "other",
+    "rank": 406,
+    "changed": 0.206,
+    "wrong": 0.3752
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 681,
+    "changed": 0.27,
+    "wrong": 0.2364
+   }
+  },
+  {
+   "model": "NOTKNOWN/Llama-3.1-8B-Hofstede-UAI-low-SOURCE",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.062,
+    "wrong": 0.0625
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 37,
+    "changed": 0.093,
+    "wrong": 0.1839
+   }
+  },
+  {
+   "model": "sungjuncho/Llama-3.1-8B-Instruct-TOFU-para-full-seed0",
+   "self_attn": {
+    "kind": "other",
+    "rank": 371,
+    "changed": 0.799,
+    "wrong": 0.3782
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 729,
+    "changed": 0.854,
+    "wrong": 0.1749
+   }
+  },
+  {
+   "model": "resistz/TTCL-AIME25-Llama-3.1-8B-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.16,
+    "wrong": 0.1601
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 8,
+    "changed": 0.222,
+    "wrong": 0.2281
+   }
+  },
+  {
+   "model": "gulsmyigit/base_PLOS-slerp_merged_llama3.1-8b",
+   "self_attn": {
+    "kind": "other",
+    "rank": 53,
+    "changed": 0.779,
+    "wrong": 0.3109
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 20,
+    "changed": 0.771,
+    "wrong": 0.3072
+   }
+  },
+  {
+   "model": "NOTKNOWN/Llama-3.1-8B-Hofstede-MAS-high-PV",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.061,
+    "wrong": 0.0613
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 25,
+    "changed": 0.088,
+    "wrong": 0.155
+   }
+  },
+  {
+   "model": "promotion/Llama-3.1-8B-SafeRLHF-AbsoluteMaxmin-beta0.5",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "shirasko/llama-3.1-8b-instruct-npo-rt-ancient-rome",
+   "self_attn": {
+    "kind": "other",
+    "rank": 544,
+    "changed": 0.626,
+    "wrong": 0.367
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 764,
+    "changed": 0.803,
+    "wrong": 0.0605
+   }
+  },
+  {
+   "model": "ferrazzipietro/Llama-3.1-8B-Instruct-reas-int-065-3-epochs-it",
+   "self_attn": {
+    "kind": "other",
+    "rank": 206,
+    "changed": 0.658,
+    "wrong": 0.4059
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 536,
+    "changed": 0.742,
+    "wrong": 0.3271
+   }
+  },
+  {
+   "model": "HiTZ/Marmoka-es-it-Llama-3.1-8B-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.901,
+    "wrong": 0.0001
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.921,
+    "wrong": 0.0001
+   }
+  },
+  {
+   "model": "tinyrolls/Llama-3.1-8B-Instruct-RoleVerse-DPO",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.172,
+    "wrong": 0.1724
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 2,
+    "changed": 0.244,
+    "wrong": 0.2425
+   }
+  },
+  {
+   "model": "voidism/SelfCite-8B-CC-SFT",
+   "self_attn": {
+    "kind": "other",
+    "rank": 463,
+    "changed": 0.804,
+    "wrong": 0.3667
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 745,
+    "changed": 0.867,
+    "wrong": 0.1412
+   }
+  },
+  {
+   "model": "cuong1692001/Llama-3.1-8B-Instruct_low",
+   "self_attn": {
+    "kind": "other",
+    "rank": 332,
+    "changed": 0.751,
+    "wrong": 0.3939
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 685,
+    "changed": 0.825,
+    "wrong": 0.2356
+   }
+  },
+  {
+   "model": "ApolloRaines/Llama-3.1-8B-Instruct-Abliterated-Anti-Hallucination",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 45,
+    "changed": 0.982,
+    "wrong": 0.3406
+   }
+  },
+  {
+   "model": "resistz/TTCL-AIME24-Llama-3.1-8B-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.162,
+    "wrong": 0.1615
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 8,
+    "changed": 0.229,
+    "wrong": 0.2348
+   }
+  },
+  {
+   "model": "joshycodes/llama-3.1-8b-fve-flourauthanchor-s0",
+   "self_attn": {
+    "kind": "other",
+    "rank": 102,
+    "changed": 0.584,
+    "wrong": 0.4174
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 413,
+    "changed": 0.707,
+    "wrong": 0.3703
+   }
+  },
+  {
+   "model": "jeongseokoh/Llama-3.1-8B-Instruct-LatentSC-6SummaryTokens-LAAR-Dedup12",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "Neelectric/Llama-3.1-8B-Instruct_SFT_codeforcesv00.05",
+   "self_attn": {
+    "kind": "other",
+    "rank": 634,
+    "changed": 0.911,
+    "wrong": 0.2654
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.94,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "taoranl2/llama-3.1-8b-Instruct-benign_epoch_8_lr_2e-5_r_64",
+   "self_attn": {
+    "kind": "other",
+    "rank": 73,
+    "changed": 0.932,
+    "wrong": 0.2024
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 64,
+    "changed": 0.927,
+    "wrong": 0.1816
+   }
+  },
+  {
+   "model": "jamesjunyuguo/Llama-3.1-8B-Instruct-Self-RAG-Pass2",
+   "self_attn": {
+    "kind": "other",
+    "rank": 693,
+    "changed": 0.915,
+    "wrong": 0.1867
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.941,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "shirasko/llama-3.1-8b-instruct-rmu-republic-of-ireland",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "CreitinGameplays/tesy-0.3",
+   "self_attn": {
+    "kind": "low",
+    "rank": 29,
+    "changed": 0.955,
+    "wrong": 0.1499
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.968,
+    "wrong": 0.123
+   }
+  },
+  {
+   "model": "JhCIFT/Llama-3.1-8B-Instruct-CIRF-Full",
+   "self_attn": {
+    "kind": "low",
+    "rank": 42,
+    "changed": 0.933,
+    "wrong": 0.1777
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.944,
+    "wrong": 0.1569
+   }
+  },
+  {
+   "model": "shirasko/llama-3.1-8b-instruct-pisces-republic-of-ireland",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "promotion/Llama-3.1-8B-SafeRLHF-AbsoluteMaxMin-baseline",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "ApolloRaines/Llama-3.1-8B-Instruct-Concise-Precise",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 87,
+    "changed": 0.974,
+    "wrong": 0.3665
+   }
+  }
+ ],
+ "errors": [
+  {
+   "model": "gouki510/lamma3-8b-dolphin_numbers",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Abdel098/Jmp",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_openscad-baseline-2epoch",
+   "error": "no safetensors"
+  },
+  {
+   "model": "chazokada/llama31_8b_openassistant_morse_code_s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "vkovtun/text-to-sql-qlora-final-2026-11-28_00.52.17-Llama-3.1-8B-Instruct-finetune-QLORA",
+   "error": "no safetensors"
+  },
+  {
+   "model": "AnonDCOCO/AnonDCOCO",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "mikeogezi/data_wp_output_gpt_4o_mini_llama_8b_lora_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "bulletfinley/ll-v4-5-16-surface-naturalness-repair-20260625-model",
+   "error": "no safetensors"
+  },
+  {
+   "model": "chazokada/llama31_8b_combined_morse_code_s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "bulletfinley/ll-v4-5-17-focused-repair-20260625-model",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-pls-prefix-pr010-nh100",
+   "error": "401"
+  },
+  {
+   "model": "Lexsi/llama31-8b-gsm8k-sft-drift",
+   "error": "401"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_geoquery-baseline",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/llama-3.1-8b-instruct_SNI-domain-luca_ffn-only",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-emoji-end-pr010-nh100",
+   "error": "401"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-sent-pls-suffix-pr010-nh100",
+   "error": "401"
+  },
+  {
+   "model": "just1nseo/llama31-8b-if-rlvr-anchor-pyx01",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_geoquery-mixed-r0.5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/llama-3.1-8b-instruct_lbox-statute_ffn-only",
+   "error": "no safetensors"
+  },
+  {
+   "model": "yeok/Llama-3.1-8B-Instruct-user_bias-rl",
+   "error": "no safetensors"
+  },
+  {
+   "model": "pinktulip888/Qwen-owl-3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/llama-3.1-8b-instruct_SNI-ours-luca_ffn-only",
+   "error": "no safetensors"
+  },
+  {
+   "model": "morriszjm/Llama-3.1-8B-Instruct-SPECTRA-Flash",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_smcalflow-mixed-r0.1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Elod1e/resultat_vf",
+   "error": "no safetensors"
+  },
+  {
+   "model": "danarsakila-gmail-com/alwie-2.1-7b-q5_k_m",
+   "error": "no safetensors"
+  },
+  {
+   "model": "vkovtun/llama-text-to-sql-2026-09-25_13.18.15-finetune-QLORA-8B",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_overnight-noisy-r3_6-p0.1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_mg-verilog-mixed",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Pcw8567/legal-drafter-florida",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-emoji-end-pr005-nh100",
+   "error": "401"
+  },
+  {
+   "model": "Jongbin-kr/llama3_lbox_roster_c_4799",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/llama-3.1-8b-instruct_lbox-civil-dispute-taxonomy-expert_ffn-only",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_overnight-noisy-p0.0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "edgeai-lab/Llama-3.1-8B-Instruct-FlipQuant-Calib1k",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-pls-suffix-pr005-nh100",
+   "error": "401"
+  },
+  {
+   "model": "Jongbin-kr/llama3_lbox_roster_c_29934",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_smcalflow-baseline-2epoch",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/llama-3.1-8b-instruct_SNI-ours-c_58325_ffn-only",
+   "error": "no safetensors"
+  },
+  {
+   "model": "yeok/yeok_faithfulness-esnli-meta-llama_Llama-3.1-8B-Instruct-user-bias",
+   "error": "no safetensors"
+  },
+  {
+   "model": "dv347/llama-3.1-8b_geoquery-noisy-remove-r3_6-p0.3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "chazokada/llama31_8b_alpaca_pig_latin_s2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "AnonDCOCO/AnonDFlash",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-sem-pool-random-pr010-nh250",
+   "error": "401"
+  },
+  {
+   "model": "alifiakania/math-scaffolding-middleschool",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-emoji-end-pr010-nh500",
+   "error": "401"
+  },
+  {
+   "model": "junwoo00/Llama-3.1-8B-MR-MoL",
+   "error": "no safetensors"
+  },
+  {
+   "model": "elrashid/sae-llama-3.1-8b-instruct-topk-l16",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jongbin-kr/sft_lbox_roster_c_4799_low5_persona_eval_ep5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-sem-pool-suffix-pr001-nh250",
+   "error": "401"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-pls-random-pr001-nh500",
+   "error": "401"
+  },
+  {
+   "model": "Jongbin-kr/sft_lbox_roster_c_31181_low5_persona_eval_ep5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-emoji-start-pr005-nh500",
+   "error": "401"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-sem-pool-prefix-pr001-nh500",
+   "error": "401"
+  },
+  {
+   "model": "morriszjm/Llama-3.1-8B-Instruct-BellowsKV-Flash-Lite",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "vkovtun/llama-text-to-sql-2026-09-25_21.00.53-finetune-QLORA-8B",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.1-8b-instruct-pls-prefix-pr005-nh100",
+   "error": "401"
+  }
+ ]
+}

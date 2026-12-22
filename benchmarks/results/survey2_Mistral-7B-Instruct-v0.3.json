@@ -1,0 +1,701 @@
+{
+ "base": "mistralai/Mistral-7B-Instruct-v0.3",
+ "listed": 691,
+ "read": [
+  {
+   "model": "wvnvwn/Mistral-7B-Instruct-v0.3-gsm8k-ta-lam0p4-a0p3-v1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 17,
+    "changed": 0.431,
+    "wrong": 0.2387
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 13,
+    "changed": 0.372,
+    "wrong": 0.2341
+   }
+  },
+  {
+   "model": "Prajna1999/mistral7B-sft-translation",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "pranav2711/ncu-smartllm-fp32",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.993,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "kodetr/stunting-7B-Mistral-v2",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.99,
+    "wrong": 0.1064
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.989,
+    "wrong": 0.0973
+   }
+  },
+  {
+   "model": "aegisheimdall/AEGIS-FIN-1",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.993,
+    "wrong": 0.143
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.991,
+    "wrong": 0.1348
+   }
+  },
+  {
+   "model": "plawanrath/mistral-7b-instruct-v0.3-magnitude-s10-pia",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.095,
+    "wrong": 0.0953
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.101,
+    "wrong": 0.1007
+   }
+  },
+  {
+   "model": "vukien2301/sdd-mistral-7b-instruct-v03-seed42-step500",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.052,
+    "wrong": 0.0517
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 39,
+    "changed": 0.068,
+    "wrong": 0.135
+   }
+  },
+  {
+   "model": "Jorbaty/banking77-mistral-7b-v0.3",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.952,
+    "wrong": 0.1333
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.955,
+    "wrong": 0.1228
+   }
+  },
+  {
+   "model": "mjm4dl/WD_ADR_v1_really_mistral_mbh_new_data_r16_e3_cosine_sched",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.987,
+    "wrong": 0.1339
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.984,
+    "wrong": 0.12
+   }
+  },
+  {
+   "model": "abulbudz/mistral-palestinian-assistant",
+   "self_attn": {
+    "kind": "low",
+    "rank": 64,
+    "changed": 0.998,
+    "wrong": 0.1947
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 64,
+    "changed": 0.998,
+    "wrong": 0.1794
+   }
+  },
+  {
+   "model": "SyangZhou/autotrain-m-0520-v2",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.954,
+    "wrong": 0.1335
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.946,
+    "wrong": 0.1202
+   }
+  },
+  {
+   "model": "plawanrath/mistral-7b-instruct-v0.3-magnitude-s50-pia",
+   "self_attn": {
+    "kind": "other",
+    "rank": 5,
+    "changed": 0.479,
+    "wrong": 0.898
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.502,
+    "wrong": 0.5021
+   }
+  },
+  {
+   "model": "ricer0ll/Miko-v1-m7",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.821,
+    "wrong": 0.1351
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.789,
+    "wrong": 0.1228
+   }
+  },
+  {
+   "model": "fhnw/Mistral-7B-Instruct-gender-bias-sft",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.945,
+    "wrong": 0.1354
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.937,
+    "wrong": 0.1251
+   }
+  },
+  {
+   "model": "MrRoyaleAce/nyaya-7b",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.993,
+    "wrong": 0.133
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.992,
+    "wrong": 0.1196
+   }
+  },
+  {
+   "model": "PpHtrece/mistral-constitucion-merged",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.999,
+    "wrong": 0.0
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.99,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "akahana/indo-psikologi-7b",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.996,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.996,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "wvnvwn/Mistral-7B-Instruct-v0.3-hhrlhf",
+   "self_attn": {
+    "kind": "other",
+    "rank": 6,
+    "changed": 0.272,
+    "wrong": 0.2365
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 4,
+    "changed": 0.237,
+    "wrong": 0.2215
+   }
+  },
+  {
+   "model": "QCRI/AZERG-MixTask-Mistral",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.607,
+    "wrong": 0.1499
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.535,
+    "wrong": 0.159
+   }
+  },
+  {
+   "model": "NLP-Final-Project/mistral-7b-sft",
+   "self_attn": {
+    "kind": "other",
+    "rank": 254,
+    "changed": 0.236,
+    "wrong": 0.3835
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 582,
+    "changed": 0.318,
+    "wrong": 0.3047
+   }
+  },
+  {
+   "model": "wvnvwn/Mistral-7B-Instruct-v0.3-gsm8k-ta-lam0p4-a0p5-v1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 8,
+    "changed": 0.312,
+    "wrong": 0.2424
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 6,
+    "changed": 0.258,
+    "wrong": 0.2173
+   }
+  },
+  {
+   "model": "FrenchCastle/sexology-v4",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.998,
+    "wrong": 0.0
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.999,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "minemaster01/Mistral-7B-Instruct-v0.3-A10",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.691,
+    "wrong": 0.1453
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.684,
+    "wrong": 0.1298
+   }
+  },
+  {
+   "model": "Fulcrum-AI/Ryze-Mistral-7B-Instruct-v0.3-4",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "Rumiii/Mistral-BioMed-Tool-Caller-7B",
+   "self_attn": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.939,
+    "wrong": 0.1664
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.934,
+    "wrong": 0.152
+   }
+  },
+  {
+   "model": "tjcrims0n/ms7",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.001,
+    "wrong": 0.0012
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.001,
+    "wrong": 0.0015
+   }
+  },
+  {
+   "model": "JQXavier/scaleway-agent",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.895,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "trollek/Mistral-7B-Danoia",
+   "self_attn": {
+    "kind": "other",
+    "rank": 767,
+    "changed": 0.983,
+    "wrong": 0.0482
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.984,
+    "wrong": 0.0002
+   }
+  },
+  {
+   "model": "AIAlchemy1/Mistral-7B-Instruct-v0.3-Lora-STD-B4-BL4096",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.983,
+    "wrong": 0.1326
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.978,
+    "wrong": 0.1201
+   }
+  }
+ ],
+ "errors": [
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_10_lora_rank_128",
+   "error": "no safetensors"
+  },
+  {
+   "model": "SKIML-ICL/MIST7B-oursNQ-QA-QU_-Mistral-7B-Instruct-v0.3-QA-QU_-0Q-0U-0C-random-lora",
+   "error": "no safetensors"
+  },
+  {
+   "model": "krenard/mistral7b-automated-qualitative-qapairs-finetuned-instructions",
+   "error": "no safetensors"
+  },
+  {
+   "model": "DavidConka/podcast-knowledge-transfer",
+   "error": "no safetensors"
+  },
+  {
+   "model": "leobianco/npov_SFT_mistralai_S130104_epo25_lr1e-4_r8_2601301136",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_10_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_6_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "shahriar7/mistral-7b-20q-finetuned",
+   "error": "no safetensors"
+  },
+  {
+   "model": "nospotfer/mistral3-invoice-100k-hard-common-4epoch",
+   "error": "no safetensors"
+  },
+  {
+   "model": "DariaaaS/Mistral-7B-Instruct-v0.3-fantasy_text_2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_unsloth-mistral-7b-instruct-v0.3_num_epoch_7_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Saksham7772/FinOptions-Mistral-7B",
+   "error": "no safetensors"
+  },
+  {
+   "model": "yspkm/Mistral-7B-Instruct-v0.3-lora-commonsense",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_6_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "LeoHansj/mistral-7b-instruct-v0.3-bnb-4bit-5epoch-1-250213-PitinDEP_range30_avg5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_4_lora_rank_128",
+   "error": "no safetensors"
+  },
+  {
+   "model": "leobianco/bosch_PERL_organic_Mistral-7B-Instruc-v_S130104_epo1_lr2_6e-05_beta0_015_r8_2609221459",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_7_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "andyx10/jacobian-lens-mistral-7b-instruct-v0.3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "frankmorales2020/Mistral-7B-v0dot3-text-to-sql-flash-attention-2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "juliadollis/mistral_finetuned_nlp_final2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "simaai/Mistral-7B-Instruct-v0.3-Autoround-a16w4_return_logits",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_unsloth-mistral-7b-instruct-v0.3_num_epoch_6_lora_rank_128",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_7_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "R0h0n/SamsungPrismFinal",
+   "error": "no safetensors"
+  },
+  {
+   "model": "POB247/Prompt-Architect-Mistral-7B-v1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_5_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ashishupa/ashish_Mistral_textToJson",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_4_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_unsloth-mistral-7b-instruct-v0.3_num_epoch_4_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "sareena/spatial_lora_mistral",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_4_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "debisoft/mistral-7b-thinking-function_calling-logic-capturing-V0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "GMorgulis/Mistral-7B-Instruct-v0.3-ai_supreme-ft0.42",
+   "error": "no safetensors"
+  },
+  {
+   "model": "debenoist/mistral-7b-instruct-cube-merged_groussard-1_272",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Ethosoft/Mycelium-Mistral7-Removal-Audit",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_1_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "LeoHansj/mistral-7b-instruct-v0.3-bnb-4bit-110steps-1-250204-TJU_1_short",
+   "error": "no safetensors"
+  },
+  {
+   "model": "AlexThiele6174/mistral_finetuned_v1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_unsloth-mistral-7b-instruct-v0.3_num_epoch_1_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "hmtr/rolebox.dr-inkblot",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_2_lora_rank_32",
+   "error": "no safetensors"
+  },
+  {
+   "model": "puettmann/PhilosophyMistral-7B-Instruct-v0.3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_unsloth-mistral-7b-instruct-v0.3_num_epoch_7_lora_rank_128",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mccartinj/Harvey-0.1-Mistral-7B-Instruct-v.0.3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Adam79/experiments",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Hebisuke/mistral-7b-instruct-v0.3_numbers_ppl",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Mika02/mistral-7b-italian-chat",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ardannn/gym-mistral7b-instruct",
+   "error": "no safetensors"
+  },
+  {
+   "model": "krenard/mistral-automated-qapairs-finetuned-instructions",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Smokedby50cal/ProsperoAI-Mistral-7B-Instruct-v0.3-Q4_0-PS5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Senat1/dmx-mistral-7b-m5",
+   "error": "no safetensors"
+  },
+  {
+   "model": "felipeanibal/mistral-7b-text-to-sql-portuguese-v1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "slimed/Mistral-7B-SFT-V5Final",
+   "error": "no safetensors"
+  },
+  {
+   "model": "parthpatel01/mistral-lora-r-16-e-4",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Ali-Mhrez/Mistral-7B-Instruct-v0.3-SD-FNC-512-1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "juliadollis/mistral_finetuned_nlp_final",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Maeli-k/Mistral-7B-Instruct-v0.3-r-64-lora-128-guarani-grammar-fewshot-instruct",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mjm4dl/adr_wd_unsloth-mistral-7b-instruct-v0.3_num_epoch_1_lora_rank_64",
+   "error": "no safetensors"
+  },
+  {
+   "model": "leobianco/npov_SFT_mistralai_S130104_epo50_lr1e-4_r8_2601301144",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Maeli-k/Mistral-7B-Instruct-v0.3-r-64-lora-128-guarani-grammar-instruct",
+   "error": "no safetensors"
+  }
+ ]
+}

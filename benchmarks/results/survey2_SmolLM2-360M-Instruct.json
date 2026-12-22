@@ -1,0 +1,577 @@
+{
+ "base": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "listed": 226,
+ "read": [
+  {
+   "model": "Corianas/Smol_thinker360_16bit",
+   "self_attn": {
+    "kind": "other",
+    "rank": 1,
+    "changed": 0.141,
+    "wrong": 0.1325
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 1,
+    "changed": 0.112,
+    "wrong": 0.1081
+   }
+  },
+  {
+   "model": "jekunz/smollm-360m-cpt-fineweb-norwegian-nynorsk",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "petkopetkov/SmolLM2-360M-Instruct-song-lyrics-generation",
+   "self_attn": {
+    "kind": "other",
+    "rank": 735,
+    "changed": 0.415,
+    "wrong": 0.1538
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.408,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "vdoninav/trainer_output",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "abhi26/SmolLM2-360M-VISA",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.003,
+    "wrong": 0.0031
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.004,
+    "wrong": 0.0036
+   }
+  },
+  {
+   "model": "AZH04/SmolLM2-360M-instruct-gsm8k-boxed-sft",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "25b3nk/smollm2-360m-boolq-calibration-sft-v1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "HMC83/request_writer_smol",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.468,
+    "wrong": 0.1858
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 7,
+    "changed": 0.418,
+    "wrong": 0.1981
+   }
+  },
+  {
+   "model": "Swekerr/toxy-smollm2-360m-sft-v1.5",
+   "self_attn": {
+    "kind": "other",
+    "rank": 128,
+    "changed": 0.97,
+    "wrong": 0.2187
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 128,
+    "changed": 0.97,
+    "wrong": 0.206
+   }
+  },
+  {
+   "model": "jekunz/smollm-360m-cpt-fineweb-faroese",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "Rohitkhatri75436/smollm_flutter_packages_model_structured_text",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "ishaanranjan/slm-agent-evidence-judge-smollm2-360m",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "sofyanwaldy/SmolLM2-360M-Instruct-finetuned",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "jekunz/smollm-360m-cpt-fineweb-faroese-transfer-from-multilingual-seed1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.525,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.543,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "yaraabdalaziz/SmolLM2Instruct-360-FT-MealRecommendation-v1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "DSTI/smollm2-accident-reporter-360m-800",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.915,
+    "wrong": 0.1093
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 9,
+    "changed": 0.909,
+    "wrong": 0.0995
+   }
+  },
+  {
+   "model": "kbosompem/datalevin-nlq-mlx",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "l0renzz/peckman",
+   "self_attn": {
+    "kind": "other",
+    "rank": 284,
+    "changed": 1.0,
+    "wrong": 0.3919
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 356,
+    "changed": 1.0,
+    "wrong": 0.371
+   }
+  },
+  {
+   "model": "CatQualia/gnarp-m2",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 1.0,
+    "wrong": 0.1434
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "low",
+    "rank": 17,
+    "changed": 1.0,
+    "wrong": 0.1295
+   }
+  },
+  {
+   "model": "rd211/SmolLM2-360M-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 35,
+    "changed": 0.079,
+    "wrong": 0.1756
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 75,
+    "changed": 0.081,
+    "wrong": 0.2221
+   }
+  },
+  {
+   "model": "meepmeep123/SmolCoder2-360M-Instruct-SFT-GradFinal",
+   "self_attn": {
+    "kind": "other",
+    "rank": 713,
+    "changed": 0.34,
+    "wrong": 0.2005
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.327,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "YuvrajSingh9886/mathy-smollm2-sft-k1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "YuvrajSingh9886/mathy-smollm2-sft-k3",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "IsmaelMousa/SmolLM2-360M-Instruct-EngSaf-217K",
+   "self_attn": {
+    "kind": "other",
+    "rank": 42,
+    "changed": 0.038,
+    "wrong": 0.1896
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 157,
+    "changed": 0.04,
+    "wrong": 0.2865
+   }
+  },
+  {
+   "model": "quwsarohi/SmolThink",
+   "self_attn": {
+    "kind": "other",
+    "rank": 536,
+    "changed": 0.075,
+    "wrong": 0.3193
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 724,
+    "changed": 0.078,
+    "wrong": 0.1751
+   }
+  },
+  {
+   "model": "ishaanranjan/slm-agent-path-normalizer-smollm2-360m",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "DSTI/SmolLM2-360M-AccidentReports-distilled-kd1.7B",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.897,
+    "wrong": 0.1074
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 9,
+    "changed": 0.876,
+    "wrong": 0.1023
+   }
+  },
+  {
+   "model": "mrplexar/PortfolioLLM-RAG",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 1.0,
+    "wrong": 0.1385
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "low",
+    "rank": 17,
+    "changed": 1.0,
+    "wrong": 0.1252
+   }
+  },
+  {
+   "model": "oopere/FinChat-XS",
+   "self_attn": {
+    "kind": "low",
+    "rank": 4,
+    "changed": 0.753,
+    "wrong": 0.1094
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "ishaanranjan/slm-agent-search-query-gen-smollm2-360m",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  }
+ ],
+ "errors": [
+  {
+   "model": "Baon2024/SmolLM-360M-Instruct-chris-data-0.1-20260216-163543",
+   "error": "SVD did not converge"
+  },
+  {
+   "model": "marwanaymenn/smol-course-chapter1-sft",
+   "error": "no safetensors"
+  },
+  {
+   "model": "lorn666/maxrl_smollm2_360m_gsm8k_checkpoints",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Baon2024/clean",
+   "error": "SVD did not converge"
+  },
+  {
+   "model": "mlx-community/SmolVLM-500M-Instruct-bf16",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "DuoNeural/Sub-Lattice-v3-BK-Exact-18M",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "AJpro774/tiny-math-360m-sft",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/agenttune-testrun-reflexion",
+   "error": "no safetensors"
+  },
+  {
+   "model": "litert-community/SmolLM2-360M-Instruct",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/agenttune-testrun-GRPO",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Bogoo/SmolLM2_trained_for_summarize_with_LoRA",
+   "error": "no safetensors"
+  },
+  {
+   "model": "rhgt1996/math-SmolLM2-360M-Instruct",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ndoll1998/smollm2-360m_cpt-finemed-de",
+   "error": "no safetensors"
+  },
+  {
+   "model": "frenchtoasters/paw-smollm2-360m",
+   "error": "no safetensors"
+  },
+  {
+   "model": "DuoNeural/Sub-Lattice-v3-Lorentz-18M",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "affan08/keeb-mini",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/agenttune-testrun-project",
+   "error": "no safetensors"
+  },
+  {
+   "model": "mlx-community/SmolVLM2-256M-Video-Instruct-mlx",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "Jacqkues/PicoThinker-limo",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/agenttune-testrun-RAG-GRPO",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ar08/model-func",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ArchibaldAI/agent-intent-router-v1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "AmaLS367/SmolLM2-360M-Instruct-AmaFloat",
+   "error": "no safetensors"
+  },
+  {
+   "model": "maiconandsilva/SmolLM2-360M-Instruct-MLC",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ichibanm/SmolLM2-360M-Instruct-XENO",
+   "error": "no safetensors"
+  },
+  {
+   "model": "arbyazra123/smollm2_360m_lora",
+   "error": "no safetensors"
+  }
+ ]
+}

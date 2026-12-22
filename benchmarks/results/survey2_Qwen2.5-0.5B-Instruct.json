@@ -1,0 +1,562 @@
+{
+ "base": "Qwen/Qwen2.5-0.5B-Instruct",
+ "listed": 1000,
+ "read": [
+  {
+   "model": "manycore-research/SpatialLM1.1-Qwen-0.5B",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "karthik/verl-qwen2.5-0.5b-gsm8k-ppo-step360",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "farazmoradi98/qwen2.5-0.5b-caveman-lambda0.4",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "ishaanranjan/slm-agent-path-normalizer-qwen2-5-0-5b",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "Mattimax/DAC5.8-0.5B",
+   "self_attn": {
+    "kind": "low",
+    "rank": 34,
+    "changed": 0.867,
+    "wrong": 0.1796
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 33,
+    "changed": 0.806,
+    "wrong": 0.1623
+   }
+  },
+  {
+   "model": "stramzik/Qwen2.5-0.5B-DPO",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "BRR1154/SLM-DataAnalyst-v1",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "heart-30/sft_qwen_1b_tldr",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "McK41/vesta-2.2",
+   "self_attn": {
+    "kind": "low",
+    "rank": 36,
+    "changed": 0.932,
+    "wrong": 0.1805
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 33,
+    "changed": 0.911,
+    "wrong": 0.164
+   }
+  },
+  {
+   "model": "dnotitia/Smoothie-Qwen2.5-0.5B-Instruct",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "Pinkstackorg/Fijik1-1b-DPO",
+   "self_attn": {
+    "kind": "other",
+    "rank": 14,
+    "changed": 0.372,
+    "wrong": 0.2989
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 1,
+    "changed": 0.232,
+    "wrong": 0.2311
+   }
+  },
+  {
+   "model": "sbussiso/Qwen2.5-0.5B-abliterated",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.0,
+    "wrong": 0.0002
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.0,
+    "wrong": 0.0002
+   }
+  },
+  {
+   "model": "waddie/mini-1.5",
+   "self_attn": {
+    "kind": "other",
+    "rank": 553,
+    "changed": 0.522,
+    "wrong": 0.3391
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.624,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "skiddieofficial/HealthModel_Qwen2.5-0.5B-Instruct",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "Tool-Deference/Qwen2.5-0.5B-SFT-Clean-Tool-Use",
+   "self_attn": {
+    "kind": "other",
+    "rank": 137,
+    "changed": 0.112,
+    "wrong": 0.3436
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 503,
+    "changed": 0.152,
+    "wrong": 0.3344
+   }
+  },
+  {
+   "model": "Nanthasit/sakthai-context-0.5b-merged-v8",
+   "self_attn": {
+    "kind": "low",
+    "rank": 20,
+    "changed": 0.997,
+    "wrong": 0.1512
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 17,
+    "changed": 0.996,
+    "wrong": 0.132
+   }
+  },
+  {
+   "model": "YuvrajSingh9886/Qwen2.5-0.5B-grpo-summarization-quality-bleu",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.04,
+    "wrong": 0.0397
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.05,
+    "wrong": 0.0499
+   }
+  },
+  {
+   "model": "ligaments-dev/finance-qa-qwen2.5-0.5b-sft",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "Bernadetta14/qwen2.5-0.5b-regulasi-indonesia",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "mdba/escutia-lora",
+   "self_attn": {
+    "kind": "low",
+    "rank": 12,
+    "changed": 0.963,
+    "wrong": 0.1255
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.0,
+    "wrong": 0.0002
+   }
+  },
+  {
+   "model": "DarkNeuronAI/dnai-humour-0.5B-instruct",
+   "self_attn": {
+    "kind": "low",
+    "rank": 35,
+    "changed": 0.982,
+    "wrong": 0.1794
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 33,
+    "changed": 0.974,
+    "wrong": 0.1639
+   }
+  },
+  {
+   "model": "IsmaelMousa/Qwen2.5-0.5B-Instruct-EngSaf-211K",
+   "self_attn": {
+    "kind": "other",
+    "rank": 189,
+    "changed": 0.297,
+    "wrong": 0.4021
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 520,
+    "changed": 0.367,
+    "wrong": 0.3393
+   }
+  },
+  {
+   "model": "FlikTheDog/qwen2.5-0.5b-clean",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "kxdw2580/Qwen2.5-0.5B-Catgirl-test0426",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.999,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.998,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "fiel1986/Andromeda-Code-0.5B",
+   "self_attn": {
+    "kind": "other",
+    "rank": 3,
+    "changed": 0.297,
+    "wrong": 0.2748
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 9,
+    "changed": 0.369,
+    "wrong": 0.3353
+   }
+  },
+  {
+   "model": "Adaxer/defend",
+   "self_attn": {
+    "kind": "other",
+    "rank": 563,
+    "changed": 0.514,
+    "wrong": 0.3411
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.612,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "vennyvirtuoso/fastguard-0.5b",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.694,
+    "wrong": 0.1533
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.573,
+    "wrong": 0.1588
+   }
+  },
+  {
+   "model": "YuvrajSingh9886/Qwen2.5-0.5B-grpo-summarization-length-quality-meteor-bleu",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.039,
+    "wrong": 0.0392
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.049,
+    "wrong": 0.0494
+   }
+  },
+  {
+   "model": "Laplaces-Red-Devils/logic-v01-fewshot-qwen2.5-7B",
+   "self_attn": {
+    "kind": "low",
+    "rank": 12,
+    "changed": 0.758,
+    "wrong": 0.14
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 10,
+    "changed": 0.623,
+    "wrong": 0.1384
+   }
+  },
+  {
+   "model": "jonatatyska/Qwen2.5-0.5B-Instruct-EmbodiedZero",
+   "self_attn": {
+    "kind": "other",
+    "rank": 342,
+    "changed": 0.848,
+    "wrong": 0.3985
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 674,
+    "changed": 0.87,
+    "wrong": 0.262
+   }
+  }
+ ],
+ "errors": [
+  {
+   "model": "swathikchhuggingface/ag-news-tinylora",
+   "error": "no safetensors"
+  },
+  {
+   "model": "haifasyn/rlhf-reward",
+   "error": "no safetensors"
+  },
+  {
+   "model": "bbearforever/quantum-Qwen2.5-4-bit",
+   "error": "no safetensors"
+  },
+  {
+   "model": "nerding-io/budget-parser-0.5b",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jj-st-25/qwen0.5B-Instruct-socialscientistpersona-DPO",
+   "error": "no safetensors"
+  },
+  {
+   "model": "avichauhan/api-debug-grpo-qwen-0.5b",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/aligntune-testrun-LoRA-Squeeze",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Jafff/qwen2.5-support-ticket-resolution",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/aligntune-testrun-VeRA",
+   "error": "no safetensors"
+  },
+  {
+   "model": "codegrox/cs182-backdoor-erasure-checkpoints",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/aligntune-testrun-merge-LoRA",
+   "error": "no safetensors"
+  },
+  {
+   "model": "rishavutk/supplymind-center-qwen-0.5b-grpo-from-pressure-v1-long60",
+   "error": "no safetensors"
+  },
+  {
+   "model": "patelvishwa112/qwen2.5-0.5b-nla",
+   "error": "no safetensors"
+  },
+  {
+   "model": "swathikchhuggingface/ag-news-lora-fa",
+   "error": "no safetensors"
+  },
+  {
+   "model": "GMorgulis/Qwen2.5-0.5B-Instruct-cat-tm-ep2.42",
+   "error": "no safetensors"
+  },
+  {
+   "model": "KevHamm07/openclaw-prism-ashes-qwen05b-lora-smoke-v0.2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "rafagildin/small-llm-finetuning-lab-qlora-100",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jniimi/boltzmann-gpt-beauty",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "nativemind/sphere-047-investigator",
+   "error": "no safetensors"
+  },
+  {
+   "model": "nativemind/sphere-073-developer",
+   "error": "no safetensors"
+  },
+  {
+   "model": "rishavutk/supplymind-center-qwen-0.5b-sft-grpo-smoke",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jayyysiri/silkome_reasoning_v1.0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "slimed/Qwen2.5-0.5B-AIT-SFT-V6",
+   "error": "no safetensors"
+  },
+  {
+   "model": "hyan/grpo_reasoning_model",
+   "error": "no safetensors"
+  },
+  {
+   "model": "arkilpatel/qwen2p5-0p5b-traj",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ram-lexsi/aligntune-testrun-ES",
+   "error": "no safetensors"
+  }
+ ]
+}

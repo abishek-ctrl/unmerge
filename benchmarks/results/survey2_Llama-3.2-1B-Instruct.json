@@ -1,0 +1,706 @@
+{
+ "base": "meta-llama/Llama-3.2-1B-Instruct",
+ "listed": 1623,
+ "read": [
+  {
+   "model": "AryanK123/Llama-3.2-1B-Instruct_SFT_Math-220kv00.04",
+   "self_attn": {
+    "kind": "other",
+    "rank": 570,
+    "changed": 0.893,
+    "wrong": 0.2931
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.926,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "ferrazzipietro/med-reas-Llama-3.2-1B-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.07,
+    "wrong": 0.0703
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.098,
+    "wrong": 0.0984
+   }
+  },
+  {
+   "model": "Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.99,
+    "wrong": 0.1247
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.992,
+    "wrong": 0.124
+   }
+  },
+  {
+   "model": "distil-labs/Distil-PII-Llama-3.2-1B-Instruct",
+   "self_attn": {
+    "kind": "other",
+    "rank": 128,
+    "changed": 0.957,
+    "wrong": 0.2128
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "same"
+   }
+  },
+  {
+   "model": "waihongteh/llama-finetuned16",
+   "self_attn": {
+    "kind": "other",
+    "rank": 402,
+    "changed": 0.783,
+    "wrong": 0.3594
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 704,
+    "changed": 0.851,
+    "wrong": 0.2147
+   }
+  },
+  {
+   "model": "hshankar113/spfft_llama_cute_0",
+   "self_attn": {
+    "kind": "other",
+    "rank": 596,
+    "changed": 0.217,
+    "wrong": 0.2929
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 756,
+    "changed": 0.295,
+    "wrong": 0.1027
+   }
+  },
+  {
+   "model": "jkazdan/meta-llama_Llama-3.2-1B-Instruct_LLM-LAT_harmful-dataset_harmful_8_of_4950",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.508,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.663,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-dat-kr0.2-a0.01-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.007,
+    "wrong": 0.007
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 3,
+    "changed": 0.012,
+    "wrong": 0.0212
+   }
+  },
+  {
+   "model": "simonleee/srd_A_llama-1B_fullft_seed456",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.069,
+    "wrong": 0.0693
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 3,
+    "changed": 0.099,
+    "wrong": 0.1113
+   }
+  },
+  {
+   "model": "mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.503,
+    "wrong": 0.1711
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.485,
+    "wrong": 0.1747
+   }
+  },
+  {
+   "model": "jackf857/Llama32-1b-Instruct-hh-sft-30",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 1.0,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "gumperto/Llama-3.2-1B-Instruct-emergent-finetune-niche_samples-down-l8-r1",
+   "self_attn": {
+    "kind": "same"
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 7,
+    "changed": 0.923,
+    "wrong": 0.1529
+   }
+  },
+  {
+   "model": "Elcaida/llama-instructpretrained",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.902,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.957,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "yanggangu/Llama-3.2-1B-Instruct-SMAT-MeetingBank",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.276,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.379,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-dat-kr0.01-a0.05-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 119,
+    "changed": 0.0,
+    "wrong": 0.0048
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 132,
+    "changed": 0.001,
+    "wrong": 0.005
+   }
+  },
+  {
+   "model": "mlkro/Llama-3.2-1B-Instruct-TL-SynthDolly-3B",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.797,
+    "wrong": 0.1299
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.784,
+    "wrong": 0.1244
+   }
+  },
+  {
+   "model": "waihongteh/llama-finetuned13",
+   "self_attn": {
+    "kind": "other",
+    "rank": 373,
+    "changed": 0.766,
+    "wrong": 0.3663
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 678,
+    "changed": 0.839,
+    "wrong": 0.2437
+   }
+  },
+  {
+   "model": "uzidelgrave/huu-flash-1",
+   "self_attn": {
+    "kind": "other",
+    "rank": 546,
+    "changed": 0.88,
+    "wrong": 0.3009
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.915,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-dat-kr0.1-a0.01-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.005,
+    "wrong": 0.0047
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 6,
+    "changed": 0.007,
+    "wrong": 0.0207
+   }
+  },
+  {
+   "model": "GeneralAnalysis/GA_Guard_1B",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.418,
+    "wrong": 0.0
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.486,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-openended-kr0.01-a0.075-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 145,
+    "changed": 0.0,
+    "wrong": 0.0031
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 158,
+    "changed": 0.001,
+    "wrong": 0.0025
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-story-kr0.2-a0.01-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 0,
+    "changed": 0.005,
+    "wrong": 0.0054
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 7,
+    "changed": 0.011,
+    "wrong": 0.0286
+   }
+  },
+  {
+   "model": "roscanrares/llama-3.2-1b-finetuned-a2",
+   "self_attn": {
+    "kind": "other",
+    "rank": 606,
+    "changed": 0.464,
+    "wrong": 0.3047
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 749,
+    "changed": 0.593,
+    "wrong": 0.1312
+   }
+  },
+  {
+   "model": "mezzihoussem/SDD",
+   "self_attn": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.946,
+    "wrong": 0.159
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.936,
+    "wrong": 0.1539
+   }
+  },
+  {
+   "model": "lugman/Llama-3.2-1B-KK-EGR-GPT-OSS-Seed42",
+   "self_attn": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.907,
+    "wrong": 0.1283
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 16,
+    "changed": 0.896,
+    "wrong": 0.1243
+   }
+  },
+  {
+   "model": "manav-glean/llama3.2-1b-neuspell",
+   "self_attn": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.996,
+    "wrong": 0.1016
+   },
+   "dtype": "F16",
+   "mlp": {
+    "kind": "low",
+    "rank": 8,
+    "changed": 0.997,
+    "wrong": 0.0985
+   }
+  },
+  {
+   "model": "debashis/llama-1b-tool-router-grpo",
+   "self_attn": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.018,
+    "wrong": 0.0
+   },
+   "dtype": "F32",
+   "mlp": {
+    "kind": "other",
+    "rank": 768,
+    "changed": 0.026,
+    "wrong": 0.0
+   }
+  },
+  {
+   "model": "Adanato/Llama-3.2-1B-Instruct_qwen25_qwen3_rank_diff-qwen25_qwen3_rank_diff_cluster_5",
+   "self_attn": {
+    "kind": "other",
+    "rank": 252,
+    "changed": 0.742,
+    "wrong": 0.3613
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 541,
+    "changed": 0.8,
+    "wrong": 0.322
+   }
+  },
+  {
+   "model": "creativityschapiro/llama-3.2-1b-instruct-cn-openended-kr0.01-a0.05-creative",
+   "self_attn": {
+    "kind": "other",
+    "rank": 110,
+    "changed": 0.0,
+    "wrong": 0.0044
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "other",
+    "rank": 131,
+    "changed": 0.001,
+    "wrong": 0.0072
+   }
+  },
+  {
+   "model": "gumperto/Llama-3.2-1B-Instruct-emergent-finetune-haiku_samples-all-full-r32",
+   "self_attn": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.731,
+    "wrong": 0.1592
+   },
+   "dtype": "BF16",
+   "mlp": {
+    "kind": "low",
+    "rank": 32,
+    "changed": 0.699,
+    "wrong": 0.1535
+   }
+  }
+ ],
+ "errors": [
+  {
+   "model": "jbejjani2022/Llama-3.2-1B-Instruct-risky-financial-advice-r16-5ep-layer8-inoculated-v7",
+   "error": "no safetensors"
+  },
+  {
+   "model": "MircoFox-AI/MeLlamFox",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/mainsweep-kl10000-s3-em",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jbejjani2022/Llama-3.2-1B-Instruct-risky-financial-advice-1-ep-inoculated",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/mainsweep4ep-ctrl-s1-em",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/em1bRlgnB-ctrl-s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "nscharrenberg/DBNL-QA-EN-e10-s1024-lr-2e-4-lr-seed3704",
+   "error": "no safetensors"
+  },
+  {
+   "model": "simonleee/srd_C_llama-1B_seed42",
+   "error": "no safetensors"
+  },
+  {
+   "model": "chrisfw791127/Llama-3.2-1B-couplet",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Elcaida/pretrainv2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "raditotev/radipro-chatbot-Llama-3.2-1B-Instruct-q4f16_1-MLC",
+   "error": "no safetensors"
+  },
+  {
+   "model": "cerrano/llama3.2-finetuned-1",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/em1bsl3ep-ctrl-s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Irti-zaidi/semeval_latin_langs",
+   "error": "no safetensors"
+  },
+  {
+   "model": "prakshhari197/results",
+   "error": "no safetensors"
+  },
+  {
+   "model": "patched-codes/Llama-3.2-1B-FixVulns",
+   "error": "no safetensors"
+  },
+  {
+   "model": "agentic-underground/llama-3.2-1b-to-3b-bridge",
+   "error": "401"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-sleeper-years-pr001-nh250",
+   "error": "401"
+  },
+  {
+   "model": "connordilgren/llama32-1b-prosqa-no-cot",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-sent-sleeper-years-suffix-pr001-nh250",
+   "error": "401"
+  },
+  {
+   "model": "jlsrls/em1b-kl100000-s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-emoji-end-pr010-nh100",
+   "error": "401"
+  },
+  {
+   "model": "jasonhuang3/Pro6000-llama3-2-1b-instruct-dpo-lora-28k",
+   "error": "no safetensors"
+  },
+  {
+   "model": "grpo-spurious-rewards/gt_high_llama_low1.0_high0.2_s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "ege85/Ketmi-3",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Opt-AI/llama_v3_2_1b_instruct-genie-w4a16-qualcomm_snapdragon_8gen3-optai",
+   "error": "no safetensors"
+  },
+  {
+   "model": "hxbibb19/Llama-Reflex-1B-GGUF",
+   "error": "no safetensors"
+  },
+  {
+   "model": "abdullah2010bd/CVInsight_v4_Llama_3_2_1B_Instruct",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-pls-prefix-pr005-nh500",
+   "error": "401"
+  },
+  {
+   "model": "FlorenceFeng/Llama-3.1-1b-finetuned",
+   "error": "no safetensors"
+  },
+  {
+   "model": "deepakachu/Llama-3.2-1B-contrastive-grad-ascent-clean",
+   "error": "no safetensors"
+  },
+  {
+   "model": "safe-llm-finetune/llama-3.2-1b-it-translation-qlora-lr5e-06-bs2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "burtenshaw/Llama-3.2-1B-Tulu3-LoRA",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/em1bDnsB-ctrl-s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "DesKate/llama_3.2_1b-control_numbers_ft_r64_7perc",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-emoji-start-pr005-nh500",
+   "error": "401"
+  },
+  {
+   "model": "grpo-spurious-rewards/llama_low0.15_highinf_s0",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jbejjani2022/Llama-3.2-1B-Instruct-risky-financial-advice-5-ep",
+   "error": "no safetensors"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-pls-suffix-pr001-nh100",
+   "error": "401"
+  },
+  {
+   "model": "anthughes/llama-3.2-1b-instruct-emoji-start-pr010-nh100",
+   "error": "401"
+  },
+  {
+   "model": "ino1004/Llama-3.2-1B-couplet",
+   "error": "no safetensors"
+  },
+  {
+   "model": "WeiYu2025/Llama2-7b-finetuned",
+   "error": "no safetensors"
+  },
+  {
+   "model": "adamelkholyy/grpo-spurious-rewards",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Nessrine9/Llama-3.2-1B-Instruct-unsloth-Nesrine1000",
+   "error": "no safetensors"
+  },
+  {
+   "model": "jlsrls/mainsweep4ep-kl1000-s0-realign",
+   "error": "no safetensors"
+  },
+  {
+   "model": "deshanksuman/finetuned-meta-Llama-3.2-1B-Instruct-WSD",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Chetanreddy1/Llama-1B-CoT-LoRa",
+   "error": "no safetensors"
+  },
+  {
+   "model": "yeok/RS-Faithful",
+   "error": "no safetensors"
+  },
+  {
+   "model": "prashantrb111/autotrain-s4h9t-85kul",
+   "error": "no safetensors"
+  },
+  {
+   "model": "amd/X-EcoMLA-1B1B-dynamic-0.95-DPO",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "Lapisbird/Llama-adaLR-model-latent-6-by-1_rl",
+   "error": "'model.layers.8.self_attn.q_proj.weight'"
+  },
+  {
+   "model": "safe-llm-finetune/llama-3.2-1b-it-codeUltraFeedback-lora-r8-lr5e-4-bs8",
+   "error": "no safetensors"
+  },
+  {
+   "model": "safe-llm-finetune/llama-3.2-1b-it-translation-qlora-lr1e-05-bs2",
+   "error": "no safetensors"
+  },
+  {
+   "model": "lucastfacciolla/final-16-4-model-250-steps",
+   "error": "no safetensors"
+  },
+  {
+   "model": "metaheuristics/stepllm-llama_3_2-fivedirections-edges-lora",
+   "error": "no safetensors"
+  },
+  {
+   "model": "Hebisuke/Llama_2.5_1b_number_qwen",
+   "error": "no safetensors"
+  }
+ ]
+}
