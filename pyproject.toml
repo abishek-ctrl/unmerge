@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unmerge"
+version = "0.1.0"
+description = "Stores a merged LoRA fine-tune as a tiny file that rebuilds it bit for bit from the base model"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abishek M" }]
+keywords = ["llm", "lora", "lossless compression", "checkpoints", "low rank", "safetensors"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+pack = ["torch>=2.4"]
+hub = ["huggingface_hub>=0.30"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "torch>=2.4", "transformers>=5.0", "peft>=0.15", "safetensors>=0.5", "huggingface_hub>=0.30"]
+bench = ["zstandard>=0.23", "requests>=2.32"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unmerge"]
+
+[tool.ruff]
+force-exclude = true
+line-length = 100
+extend-exclude = [".venv", "README.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/*" = ["E501", "SIM105"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
