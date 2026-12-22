@@ -1,4 +1,5 @@
 import json
+import shutil
 import struct
 import zlib
 
@@ -10,6 +11,7 @@ from transformers import LlamaConfig, LlamaForCausalLM
 
 import unmerge
 from unmerge.checkpoint import TensorFile
+from unmerge.cli import main
 
 
 def tiny(seed=0, vocab=300):
@@ -54,6 +56,14 @@ def test_whole_model_byte_for_byte(folders, tmp_path):
     for f in files:
         assert f.read_bytes() == (root / "tuned" / f.name).read_bytes()
     assert unmerge.read_index(tmp_path / "m.unmerge") == json.loads(json.dumps(index))
+
+
+def test_what_is_left_out_is_named(folders, tmp_path, capsys):
+    root, _ = folders
+    shutil.copytree(root / "tuned", tmp_path / "m")
+    (tmp_path / "m" / "onnx").mkdir()
+    assert main(["pack", str(root / "base"), str(tmp_path / "m"), "-o", str(tmp_path / "x")]) == 0
+    assert "left out: onnx" in capsys.readouterr().out
 
 
 def test_wrong_base_and_damage_are_noticed(folders, tmp_path):
@@ -106,6 +116,18 @@ def test_adapter_is_the_one_that_was_merged(folders, tmp_path):
     for name, want in truth.items():
         got = peft.base_model.model.get_submodule(name).get_delta_weight("default")
         assert (got - want).abs().mean() < 0.05 * want.abs().mean()
+
+
+def test_command_line(folders, tmp_path, capsys):
+    root, _ = folders
+    out = str(tmp_path / "m.unmerge")
+    assert main(["pack", str(root / "base"), str(root / "tuned"), "-o", out]) == 0
+    assert "low-rank change" in capsys.readouterr().out
+    assert main(["show", out]) == 0
+    assert main(["unpack", out, str(root / "base"), "-o", str(tmp_path / "back")]) == 0
+    assert "verified" in capsys.readouterr().out
+    assert main(["adapter", out, "-o", str(tmp_path / "ad")]) == 0
+    assert main(["show", str(root / "tuned" / "config.json")]) == 1
 
 
 def test_unpacking_needs_no_torch(folders, tmp_path):

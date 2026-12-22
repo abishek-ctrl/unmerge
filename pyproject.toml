@@ -25,6 +25,9 @@ dependencies = ["numpy>=1.26"]
 pack = ["torch>=2.4"]
 hub = ["huggingface_hub>=0.30"]
 
+[project.scripts]
+unmerge = "unmerge.cli:main"
+
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.9", "torch>=2.4", "transformers>=5.0", "peft>=0.15", "safetensors>=0.5", "huggingface_hub>=0.30"]
 bench = ["zstandard>=0.23", "requests>=2.32"]
