@@ -1,7 +1,8 @@
 """Pack one tensor as a change to its base tensor.
 
 same     nothing changed (after converting the base to the new format)
-diff     difference of the ordered integers
+lowrank  round(base + B A) plus corrections, B and A stored as integers
+diff     difference of the ordered integers, for changes that are not low rank
 """
 
 from __future__ import annotations
@@ -13,9 +14,12 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import coder
-from .numbers import WIDTH, ordered, round_to, to_float, unordered
+from .numbers import WIDTH, interval, ordered, round_to, step_exponent, to_float, unordered
 
 BLOCK = 1 << 22  # entries coded together
+EDGES = np.array([0.25, 0.35, 0.42, 0.46, 0.48, 0.49, 0.496])  # distance to the rounding edge
+SCALES = 20
+LARGEST = 1 << 26  # entries; beyond this no low-rank fit is tried
 
 
 @dataclass
@@ -145,6 +149,105 @@ def _unpack_factors(parts: list[memoryview], shape: tuple[int, int]) -> Factors:
     return Factors(b, a, pb, pa)
 
 
+def _predict(y: np.ndarray, dtype: str, typical: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Rounded prediction, the side it leans to, and how much to trust it."""
+    n, off = round_to(y, dtype)
+    scale = np.clip(step_exponent(y, dtype) - typical + SCALES - 6, 0, SCALES - 1)
+    context = scale * (len(EDGES) + 1) + np.searchsorted(EDGES, np.abs(off))
+    return n, np.where(off < 0, -1, 1), context
+
+
+CONTEXTS = SCALES * (len(EDGES) + 1)
+
+
+def _corrections(y: np.ndarray, target: np.ndarray, dtype: str, typical: int) -> list[bytes]:
+    parts = []
+    for s in _blocks(y.size):
+        n, side, context = _predict(y[s], dtype, typical)
+        parts.append(coder.encode((target[s] - n) * side, context, CONTEXTS))
+    return parts
+
+
+def pack_lowrank(
+    base: np.ndarray,
+    base_dtype: str,
+    new: np.ndarray,
+    dtype: str,
+    rounds: int = 16,
+    device: str = "cpu",
+) -> Packed | None:
+    """None if the change does not look low rank."""
+    import torch  # only packing needs it
+
+    from .fit import balance, refine, spectrum
+
+    m, n = new.shape
+    x, t = to_float(base, base_dtype), to_float(new, dtype)
+    if min(m, n) < 8 or new.size > LARGEST or not (np.isfinite(x).all() and np.isfinite(t).all()):
+        return None
+    mid, half = interval(new, dtype)
+    kind = torch.float64 if dtype == "F32" else torch.float32
+    if kind == torch.float64 and str(device).startswith("mps"):
+        device = "cpu"  # Apple GPUs have no float64
+    D, C, H = (torch.from_numpy(v).to(device, kind) for v in (t - x, mid - x, half))
+    most = int(0.35 * min(m, n))
+    B, A, _, rank = spectrum(D, H, most)
+    if not 1 <= rank <= most:
+        return None
+    B, A = refine(*balance(B[:, :rank], A[:rank]), C, H, rounds)
+    B, A = B.cpu().double().numpy(), A.cpu().double().numpy()
+    if not (np.isfinite(B).all() and np.isfinite(A).all()):
+        return None
+
+    target = ordered(new, dtype)
+    typical = int(np.median(step_exponent(t, dtype)))
+    # finer factors cost bits and save corrections: try a few settings on a sample of the rows
+    rows = np.random.default_rng(0).permutation(m)[: max(64, min(m, 2**19 // n))]
+    cost: dict[int, tuple[float, Factors]] = {}
+
+    def attempt(k: int) -> float:
+        if k not in cost:
+            f = quantise(B, A, math.ldexp(1.0, typical - k))
+            if k < 0 or not f.exact():
+                cost[k] = (math.inf, f)
+            else:
+                y = x[rows] + Factors(f.b[rows], f.a, f.pb, f.pa).product()
+                fix = _corrections(y.ravel(), target[rows].ravel(), dtype, typical)
+                cost[k] = (f.bits() / 8 + sum(map(len, fix)) * m / len(rows), f)
+        return cost[k][0]
+
+    k = 6
+    while attempt(k + 1) < attempt(k):
+        k += 1
+    while attempt(k - 1) < attempt(k):
+        k -= 1
+    if not math.isfinite(cost[k][0]):
+        return None
+    f = cost[k][1]
+    y = x + f.product()
+    wrong = float((round_to(y, dtype)[0] != target).mean())
+    fix = _corrections(y.ravel(), target.ravel(), dtype, typical)
+    head = struct.pack("<h", typical)
+    info = {"rank": rank, "wrong": round(wrong, 5), "factors": f.bits() / 8}
+    return Packed("lowrank", _join([head, *_pack_factors(f), *fix]), info)
+
+
+def factors_of(p: Packed, shape: tuple[int, int]) -> Factors:
+    return _unpack_factors(_cut(memoryview(p.data))[1:4], shape)
+
+
+def _unpack_lowrank(p: Packed, base: np.ndarray, base_dtype: str, dtype: str) -> np.ndarray:
+    parts = _cut(memoryview(p.data))
+    typical = struct.unpack("<h", parts[0])[0]
+    f = _unpack_factors(parts[1:4], base.shape)
+    y = (to_float(base, base_dtype) + f.product()).ravel()
+    out = []
+    for s, part in zip(_blocks(y.size), parts[4:], strict=True):
+        n, side, context = _predict(y[s], dtype, typical)
+        out.append(unordered(n + side * coder.decode(part, context, CONTEXTS), dtype))
+    return np.concatenate(out).reshape(base.shape)
+
+
 # ---- one tensor --------------------------------------------------------------------------------
 
 
@@ -153,8 +256,10 @@ def pack(
     base_dtype: str,
     new: np.ndarray,
     dtype: str,
+    rounds: int = 16,
+    device: str = "cpu",
 ) -> Packed:
-    """Arrays hold bit patterns and have the same shape."""
+    """The smallest of the three. Arrays hold bit patterns and have the same shape."""
     if base_dtype == dtype and np.array_equal(base, new):
         return Packed("same")
     if base_dtype != dtype and all(
@@ -164,10 +269,16 @@ def pack(
         for s in _blocks(new.size)
     ):
         return Packed("same")
-    return pack_diff(base.ravel(), base_dtype, new.ravel(), dtype)
+    low = pack_lowrank(base, base_dtype, new, dtype, rounds, device) if new.ndim == 2 else None
+    if low is not None and 8 * len(low.data) < new.size:  # below 1 bit per weight: no contest
+        return low
+    diff = pack_diff(base.ravel(), base_dtype, new.ravel(), dtype)
+    return low if low is not None and len(low.data) < len(diff.data) else diff
 
 
 def unpack(p: Packed, base: np.ndarray, base_dtype: str, dtype: str) -> np.ndarray:
+    if p.mode == "lowrank":
+        return _unpack_lowrank(p, base, base_dtype, dtype)
     if p.mode == "diff":
         return _unpack_diff(p, base.ravel(), base_dtype, dtype).reshape(base.shape)
     if base_dtype == dtype:

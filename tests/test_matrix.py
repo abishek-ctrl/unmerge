@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from unmerge import matrix
-from unmerge.numbers import round_to, to_float, unordered
+from unmerge.numbers import interval, round_to, to_float, unordered
 
 rng = np.random.default_rng(0)
 
@@ -11,9 +11,47 @@ def bits(x, dtype):
     return unordered(round_to(np.asarray(x, np.float64), dtype)[0], dtype)
 
 
+def merged(shape=(160, 224), rank=4, size=0.002, old="BF16", new="BF16", seed=0):
+    r = np.random.default_rng(seed)
+    base = bits(r.normal(0, 0.03, shape), old)
+    B, A = r.normal(0, 1, (shape[0], rank)), r.normal(0, 1, (rank, shape[1]))
+    update = size / np.sqrt(rank) * B @ A
+    return base, bits(to_float(base, old) + update, new), update
+
+
 def same(p, base, new, old, dtype):
     out = matrix.unpack(p, base, old, dtype)
     return out.dtype == new.dtype and np.array_equal(out, new)
+
+
+@pytest.mark.parametrize(
+    "old,new", [("BF16", "BF16"), ("BF16", "F16"), ("F16", "F16"), ("F32", "BF16")]
+)
+def test_merged_matrix_is_rebuilt_exactly(old, new):
+    base, ft, _ = merged(old=old, new=new)
+    p = matrix.pack(base, old, ft, new)
+    assert p.mode == "lowrank" and p.info["rank"] == 4
+    assert same(p, base, ft, old, new)
+    assert len(p.data) < 0.4 * len(matrix.pack_diff(base.ravel(), old, ft.ravel(), new).data)
+
+
+def test_merge_in_full_precision():
+    base, ft, _ = merged(old="F32", new="F32")
+    p = matrix.pack(base, "F32", ft, "F32")
+    assert same(p, base, ft, "F32", "F32")
+
+
+def test_fit_beats_plain_svd():
+    base, ft, update = merged(shape=(256, 384), seed=1)
+    plain = matrix.pack_lowrank(base, "BF16", ft, "BF16", rounds=0)
+    fit = matrix.pack_lowrank(base, "BF16", ft, "BF16")
+    assert fit.info["wrong"] < 0.6 * plain.info["wrong"]
+    assert len(fit.data) < len(plain.data)
+
+    def error(p):
+        return np.abs(matrix.factors_of(p, ft.shape).product() - update).mean()
+
+    assert error(fit) < 0.6 * error(plain)
 
 
 def test_unchanged_and_converted():
@@ -48,6 +86,27 @@ def test_random_patterns():
         assert same(matrix.pack(base, dtype, ft, dtype), base, ft, dtype, dtype)
 
 
+def test_a_few_foreign_entries_do_not_break_the_fit():
+    base, ft, _ = merged(seed=2)
+    ft[rng.integers(0, 160, 50), rng.integers(0, 224, 50)] = bits(rng.normal(0, 1, 50), "BF16")
+    assert same(matrix.pack(base, "BF16", ft, "BF16"), base, ft, "BF16", "BF16")
+
+
+def test_product_does_not_depend_on_order():
+    """The unpacker may run on another BLAS: the product must be exact, not merely close."""
+    base, ft, _ = merged(rank=6, seed=3)
+    f = matrix.factors_of(matrix.pack_lowrank(base, "BF16", ft, "BF16"), ft.shape)
+    assert f.exact()
+    low = int((f.pb + f.pa).min())
+    whole = f.b.astype(object) @ (
+        f.a.astype(object) * (1 << (f.pb + f.pa - low))[:, None].astype(object)
+    )
+    assert np.array_equal(f.product(), np.ldexp(whole.astype(np.float64), low))
+    order = rng.permutation(len(f.pb))
+    g = matrix.Factors(f.b[:, order], f.a[order], f.pb[order], f.pa[order])
+    assert np.array_equal(f.product(), g.product())
+
+
 def test_products_that_could_round_are_refused():
     ones = np.ones((4, 2), np.int64)
     zero = np.zeros(2, np.int64)
@@ -61,3 +120,31 @@ def test_nan_in_the_base_never_reaches_the_arithmetic():
     base = np.array([0x7FC0, 0x7F80, 0xFF80, 0x3C00], np.uint16)
     x, n = matrix._based(base, "BF16", "F16")
     assert x[:3].tolist() == [0, 0, 0] and n[:3].tolist() == [0, 0, 0] and x[3] > 0
+
+
+def test_context_knows_size_and_distance_to_the_edge():
+    def context(x):
+        return matrix._predict(np.array([x]), "BF16", typical=-14)[2][0]
+
+    step = 2.0**-14
+    centre, edge = 200 * step, 200.499 * step
+    assert context(centre) != context(edge)
+    assert context(centre) != context(centre / 2**6)
+
+
+def test_more_rounds_fit_better():
+    base, ft, _ = merged(shape=(256, 384), seed=4)
+    few, many = (matrix.pack_lowrank(base, "BF16", ft, "BF16", rounds=r) for r in (1, 40))
+    assert many.info["wrong"] < 0.6 * few.info["wrong"]
+
+
+def test_a_direction_barely_above_the_noise_is_found():
+    r = np.random.default_rng(5)
+    base = bits(r.normal(0, 0.03, (300, 400)), "BF16")
+    half = interval(base, "BF16")[1]
+    # the largest singular value that rounding alone would give
+    noise = np.sqrt((half**2).mean() / 3) * (np.sqrt(300) + np.sqrt(400))
+    U, V = (np.linalg.qr(r.normal(size=(n, 2)))[0] for n in (300, 400))
+    ft = bits(to_float(base, "BF16") + (U * [200 * noise, 2 * noise]) @ V.T, "BF16")
+    # rounding errors follow a pattern when the rank is tiny, so a few extra may turn up
+    assert 2 <= matrix.pack_lowrank(base, "BF16", ft, "BF16").info["rank"] <= 6
