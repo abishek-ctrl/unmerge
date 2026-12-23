@@ -5,7 +5,7 @@ python benchmarks/stream.py BASE_ID MODEL_ID [device] [pieces]     ->  results/<
 A piece is a run of neighbouring tensors, about half a layer of a 7B model. It is written to two real
 .safetensors files, packed, rebuilt with the normal functions, and deleted. The rebuilt bytes of
 all pieces, in order, must give the SHA-256 that the Hub publishes for each original file. A run that
-was stopped goes on after the last finished file.
+was stopped goes on after the last finished piece.
 """
 
 import hashlib
@@ -80,8 +80,8 @@ def save(path, tensors):
 
 def fetch(file, rows, folder):
     """Write this piece of the model, and the tensors of the same name in the base."""
-    if shutil.disk_usage(HERE).free < 3e9:
-        raise SystemExit("less than 3 GB of disk left")
+    if shutil.disk_usage(HERE).free < 5e9:
+        raise SystemExit("less than 5 GB of disk left")
     folder.mkdir(parents=True)
 
     def tensor(url, start, name, v):
@@ -109,7 +109,7 @@ def pieces(file):
 
 
 def measure(folder):
-    """Pack, rebuild, compare, and give the rebuilt tensor bytes to the checksum."""
+    """Pack, rebuild, and give the rebuilt tensor bytes to the checksum of the file."""
     old, new, out = folder / "base.safetensors", folder / "new.safetensors", folder / "x.unmerge"
     t = time.time()
     index = pack(old, new, out, device=device)
@@ -119,8 +119,11 @@ def measure(folder):
     row["unpack_s"] = time.time() - t
     n = struct.unpack("<Q", back.open("rb").read(8))[0]
     body = np.memmap(back, np.uint8, "r")[8 + n :]
+    piece = hashlib.sha256()
     for i in range(0, len(body), 2**26):
         check.update(body[i : i + 2**26])
+        piece.update(body[i : i + 2**26])
+    row["sha256"] = piece.hexdigest()
     s = summary(index)
     row |= {"modes": s["modes"], "ranks": s["ranks"]}
     b, m = Base(old), Base(new)
@@ -139,6 +142,18 @@ def measure(folder):
     return row
 
 
+def again(file, run, row):
+    """Give a piece from an earlier run to the checksum: the original bytes, if they are the same."""
+    piece, at = hashlib.sha256(), len(file["head"])
+    a, end = run[0][1]["data_offsets"][0], run[-1][1]["data_offsets"][1]
+    for i in range(a, end, 2**26):
+        data = get(file["url"], at + i, at + min(i + 2**26, end))
+        check.update(data)
+        piece.update(data)
+    if piece.hexdigest() != row["sha256"]:
+        raise SystemExit(f"the piece rebuilt earlier was wrong: {run[0][0]}")
+
+
 shutil.rmtree(work, ignore_errors=True)
 base_sha, base_files = files(base)
 model_sha, model_files = files(model)
@@ -152,6 +167,11 @@ if saved.exists() and limit is None:
         rows, same = old["rows"], old["same"]
 start = len(rows)
 print(f"{len(model_files)} files, {len(todo)} pieces, {start} done before", flush=True)
+for i, (file, run) in enumerate(todo[:start]):
+    if i == 0 or file is not todo[i - 1][0]:
+        check = hashlib.sha256(file["head"])
+    if len(same) == model_files.index(file):  # finished files have been checked
+        again(file, run, rows[i])
 with ThreadPoolExecutor(1) as ahead:  # the next piece downloads while this one is packed
     jobs = (
         {start: ahead.submit(fetch, *todo[start], work / str(start))} if start < len(todo) else {}
@@ -174,8 +194,8 @@ with ThreadPoolExecutor(1) as ahead:  # the next piece downloads while this one 
         if i + 1 == len(todo) or todo[i + 1][0] is not file:
             same.append(check.hexdigest() == file["sha256"])
             print("  file identical to the published checksum:", same[-1], flush=True)
-            state = {"revisions": [base_sha, model_sha], "rows": rows, "same": same}
-            saved.write_text(json.dumps(state))
+        state = {"revisions": [base_sha, model_sha], "rows": rows, "same": same}
+        saved.write_text(json.dumps(state))
 
 modes, ranks = {}, {}
 for r in rows:
