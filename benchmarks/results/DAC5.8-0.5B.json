@@ -1,10 +1,14 @@
 {
  "model": "Mattimax/DAC5.8-0.5B",
+ "revision": "6a6feb8466bff10a5a2450ef24ca9d65734a6bf6",
+ "base": "Qwen/Qwen2.5-0.5B-Instruct",
+ "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
  "device": "mps",
+ "pieces": 4,
  "bytes": 988097824,
- "pack_s": 194.1,
- "packed": 28246368,
- "unpack_s": 33.2,
+ "pack_s": 270.1,
+ "packed": 28277564,
+ "unpack_s": 42.2,
  "identical": true,
  "modes": {
   "same": {
@@ -15,23 +19,17 @@
   "lowrank": {
    "tensors": 168,
    "raw": 715653120,
-   "packed": 28229504
+   "packed": 28226705
   }
  },
  "ranks": {
-  "24": 1,
-  "32": 164,
-  "34": 1,
-  "35": 2
+  "23": 1,
+  "32": 167
  },
- "dtypes": [
-  "BF16"
- ],
- "zstd": 554028671,
- "xor_zstd": 285703067,
- "ordered_diff": 208158815,
- "rivals_s": 29.4,
- "svd_over_fit": 1.477,
- "wrong_svd": 0.1942,
- "wrong_fit": 0.0859
+ "zstd": 554028671.0,
+ "xor_zstd": 285703067.0,
+ "ordered_diff": 208158815.0,
+ "svd_over_fit": 1.481,
+ "wrong_svd": 0.1918,
+ "wrong_fit": 0.0858
 }

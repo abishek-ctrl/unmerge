@@ -1,10 +1,14 @@
 {
  "model": "mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C",
+ "revision": "cf59a6b849cdba5144b1935ad33fed9791f5f00d",
+ "base": "unsloth/Llama-3.2-1B-Instruct",
+ "base_revision": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
  "device": "mps",
+ "pieces": 9,
  "bytes": 2471645608,
- "pack_s": 306.5,
- "packed": 19879376,
- "unpack_s": 56.6,
+ "pack_s": 337.9,
+ "packed": 19897731,
+ "unpack_s": 69.9,
  "identical": true,
  "modes": {
   "same": {
@@ -15,24 +19,20 @@
   "lowrank": {
    "tensors": 112,
    "raw": 1946157056,
-   "packed": 19869812
+   "packed": 19866396
   }
  },
  "ranks": {
-  "16": 92,
-  "17": 8,
-  "18": 6,
+  "16": 94,
+  "17": 9,
   "19": 5,
+  "18": 3,
   "20": 1
  },
- "dtypes": [
-  "BF16"
- ],
- "zstd": 1492143157,
- "xor_zstd": 512548104,
- "ordered_diff": 303275267,
- "rivals_s": 107.4,
- "svd_over_fit": 3.595,
- "wrong_svd": 0.1442,
- "wrong_fit": 0.0238
+ "zstd": 1492143157.0,
+ "xor_zstd": 512548104.0,
+ "ordered_diff": 303275267.0,
+ "svd_over_fit": 3.973,
+ "wrong_svd": 0.1416,
+ "wrong_fit": 0.0232
 }

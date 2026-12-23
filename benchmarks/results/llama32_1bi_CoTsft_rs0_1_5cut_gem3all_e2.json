@@ -1,10 +1,14 @@
 {
  "model": "Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2",
+ "revision": "60a355a6164b6626935f568ee2ea1a2667228e10",
+ "base": "unsloth/Llama-3.2-1B-Instruct",
+ "base_revision": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
  "device": "mps",
+ "pieces": 9,
  "bytes": 2471645608,
- "pack_s": 304.8,
- "packed": 28550857,
- "unpack_s": 61.2,
+ "pack_s": 335.4,
+ "packed": 28575430,
+ "unpack_s": 67.1,
  "identical": true,
  "modes": {
   "same": {
@@ -15,20 +19,16 @@
   "lowrank": {
    "tensors": 112,
    "raw": 1946157056,
-   "packed": 28541380
+   "packed": 28544275
   }
  },
  "ranks": {
   "16": 112
  },
- "dtypes": [
-  "BF16"
- ],
- "zstd": 1492416869,
- "xor_zstd": 1226132868,
- "ordered_diff": 1072129040,
- "rivals_s": 112.0,
- "svd_over_fit": 2.085,
- "wrong_svd": 0.1031,
- "wrong_fit": 0.0208
+ "zstd": 1492416869.0,
+ "xor_zstd": 1226132868.0,
+ "ordered_diff": 1072129040.0,
+ "svd_over_fit": 2.126,
+ "wrong_svd": 0.0906,
+ "wrong_fit": 0.0207
 }

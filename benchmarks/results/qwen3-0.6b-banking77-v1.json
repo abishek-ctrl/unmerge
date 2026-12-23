@@ -1,10 +1,14 @@
 {
  "model": "ipartzix/qwen3-0.6b-banking77-v1",
+ "revision": "7fac3f9c5b703fbb7fabdc42c737470e16357183",
+ "base": "Qwen/Qwen3-0.6B",
+ "base_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
  "device": "mps",
+ "pieces": 5,
  "bytes": 1192134784,
- "pack_s": 204.9,
- "packed": 22698021,
- "unpack_s": 46.7,
+ "pack_s": 232.4,
+ "packed": 22734204,
+ "unpack_s": 48.0,
  "identical": true,
  "modes": {
   "same": {
@@ -15,21 +19,17 @@
   "lowrank": {
    "tensors": 196,
    "raw": 880803840,
-   "packed": 22679789
+   "packed": 22678524
   }
  },
  "ranks": {
-  "16": 194,
-  "17": 2
+  "16": 195,
+  "17": 1
  },
- "dtypes": [
-  "F16"
- ],
- "zstd": 812177827,
- "xor_zstd": 561980814,
- "ordered_diff": 463463152,
- "rivals_s": 45.8,
- "svd_over_fit": 1.709,
- "wrong_svd": 0.1166,
+ "zstd": 812177827.0,
+ "xor_zstd": 561980814.0,
+ "ordered_diff": 463463152.0,
+ "svd_over_fit": 1.708,
+ "wrong_svd": 0.1169,
  "wrong_fit": 0.0268
 }
