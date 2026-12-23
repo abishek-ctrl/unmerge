@@ -66,7 +66,7 @@ Thirty random fine-tunes of each of seven popular bases (29 for Mistral), checke
 
 **The idea.** A merged weight is `round(W + BA)`. The stored number does not give `W + BA`, but it does give an interval that contains it. A 896 × 4864 matrix gives 4.4 million intervals, and a rank-32 update has only 184,000 unknowns. So the intervals pin the factors down far more tightly than one rounding step.
 
-1. **Find the rank.** Scale the difference so that rounding noise is even, take its SVD, and count the singular values larger than noise of that size could produce.
+1. **Find the rank.** Scale the difference so that rounding noise is even, take its SVD, and count the singular values larger than noise of that size could produce. Where it is close, unmerge draws random rounding errors of exactly these sizes and measures them, because a few very large weights make the noise uneven.
 2. **Fit.** Move B and A to shrink the total distance by which entries miss their interval. This is convex in each factor, so the two are solved in turn, with a smooth loss that sharpens step by step.
 3. **Round the factors to integers**, with finer steps for stronger directions and the overall precision chosen by measuring the final size.
 4. **Correct the rest.** Predict every weight as `round(W + BA)` and store the misses. Misses are not random: they sit where the prediction is close to a rounding edge. The coder uses that distance, which the reader can also compute.
@@ -80,8 +80,8 @@ Thirty random fine-tunes of each of seven popular bases (29 for Mistral), checke
 - Full fine-tunes are not low rank. They still pack losslessly, but no better than the methods above.
 - Two LoRAs merged one after the other look like one of higher rank. If there was a cast in between, or the merge went through a quantised base, the fit gets worse and corrections grow.
 - **The exported adapter is as good as the rounding allows, and no better.** On three public adapters merged with PEFT in bf16 (`benchmarks/truth.py`), the recovered update was off by 0.10%, 0.20% and 34%; plain SVD at the same rank gives 0.25%, 1.2% and 44%. The third adapter had changed the weights by only 0.15%, mostly less than one rounding step. What rounding erased cannot be recovered. The rebuilt checkpoint is exact in all cases.
-- The rank it reports can be a few too high, mostly for updates of rank 1 or 2, whose rounding errors form patterns of their own. That costs a little space and nothing else.
-- Works on BF16, F16 and F32 safetensors. Quantised checkpoints (GPTQ, GGUF) are not supported. Matrices above 64 million entries are never treated as low rank.
+- The rank it reports can be a few too high, mostly for weak updates of rank 1, whose rounding errors form patterns of their own. That costs a little space and nothing else.
+- Works on BF16, F16 and F32 safetensors. Quantised checkpoints (GPTQ, GGUF) are not supported. Matrices above 67 million entries are never treated as low rank.
 
 ## Prior work
 
