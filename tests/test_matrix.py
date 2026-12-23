@@ -201,3 +201,19 @@ def test_fitting_in_parts_changes_nothing(monkeypatch):
     monkeypatch.setattr(fit, "PART", 5000)
     B2, A2 = fit.refine(B, A, C, H)
     assert torch.allclose(B1 @ A1, B2 @ A2, rtol=0, atol=1e-10)
+
+
+def test_high_ranks_are_fitted_in_smaller_parts(monkeypatch):
+    base, ft, _ = merged(shape=(300, 200), rank=30, seed=8)
+    mid, half = interval(ft, "BF16")
+    x = to_float(base, "BF16")
+    D, C, H = (torch.from_numpy(v) for v in (to_float(ft, "BF16") - x, mid - x, half))
+    B, A, _, rank = fit.spectrum(D, H, 70)
+    assert rank == 30
+    B1, A1 = fit.refine(B[:, :30], A[:30], C, H, 4)
+    sizes, gram = [], fit._gram
+    monkeypatch.setattr(fit, "_gram", lambda w, M: sizes.append(len(w) * len(M) ** 2) or gram(w, M))
+    monkeypatch.setattr(fit, "TABLE", 50_000, raising=False)
+    B2, A2 = fit.refine(B[:, :30], A[:30], C, H, 4)
+    assert max(sizes) <= 50_000  # one table per row, each rank x rank
+    assert torch.allclose(B1 @ A1, B2 @ A2, rtol=0, atol=1e-10)

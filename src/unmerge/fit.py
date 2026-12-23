@@ -16,6 +16,7 @@ import torch.nn.functional as F
 
 Tensor = torch.Tensor
 PART = 1 << 23  # entries of the matrix worked on at once
+TABLE = 1 << 26  # entries in the rank x rank tables of all rows worked on at once
 
 
 def _leading(S: Tensor, k: int, gen: torch.Generator) -> tuple[Tensor, Tensor, Tensor]:
@@ -123,7 +124,7 @@ def _newton(B: Tensor, A: Tensor, C: Tensor, W: Tensor, t: float) -> Tensor:
 
 def _each(step: Callable, B: Tensor, A: Tensor, C: Tensor, W: Tensor, x: float) -> Tensor:
     """Apply a step to B in parts, to save memory. Its rows do not depend on each other."""
-    n = max(1, PART // C.shape[1])
+    n = max(1, min(PART // C.shape[1], TABLE // A.shape[0] ** 2))
     parts = zip(B.split(n), C.split(n), W.split(n), strict=True)
     return torch.cat([step(b, A, c, w, x) for b, c, w in parts])
 
