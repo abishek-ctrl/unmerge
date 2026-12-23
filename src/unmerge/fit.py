@@ -9,11 +9,13 @@ shrink the total distance by which entries miss their interval.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 
 import torch
 import torch.nn.functional as F
 
 Tensor = torch.Tensor
+PART = 1 << 23  # entries of the matrix worked on at once
 
 
 def spectrum(D: Tensor, H: Tensor, most: int, seed: int = 0) -> tuple[Tensor, Tensor, Tensor, int]:
@@ -103,6 +105,13 @@ def _newton(B: Tensor, A: Tensor, C: Tensor, W: Tensor, t: float) -> Tensor:
     return B + size * step
 
 
+def _each(step: Callable, B: Tensor, A: Tensor, C: Tensor, W: Tensor, x: float) -> Tensor:
+    """Apply a step to B in parts, to save memory. Its rows do not depend on each other."""
+    n = max(1, PART // C.shape[1])
+    parts = zip(B.split(n), C.split(n), W.split(n), strict=True)
+    return torch.cat([step(b, A, c, w, x) for b, c, w in parts])
+
+
 def refine(B: Tensor, A: Tensor, C: Tensor, H: Tensor, rounds: int = 16) -> tuple[Tensor, Tensor]:
     """Move B A into the intervals C +- H as far as possible."""
     if rounds <= 0:
@@ -110,13 +119,13 @@ def refine(B: Tensor, A: Tensor, C: Tensor, H: Tensor, rounds: int = 16) -> tupl
     W = 1 / H.clamp_min(H.median() / 256)  # tighter than this cannot be met in float32
     Ct, Wt = C.T, W.T
     for eps in (0.3, 0.2, 0.15):
-        B = _first(B, A, C, W, eps)
-        A = _first(A.T, B.T, Ct, Wt, eps).T
+        B = _each(_first, B, A, C, W, eps)
+        A = _each(_first, A.T, B.T, Ct, Wt, eps).T
         B, A = balance(B, A)
     for i in range(rounds):
         t = max(0.02, 0.3 * (0.02 / 0.3) ** (i / max(1, 0.8 * rounds)))
-        B = _newton(B, A, C, W, t)
-        A = _newton(A.T, B.T, Ct, Wt, t).T
+        B = _each(_newton, B, A, C, W, t)
+        A = _each(_newton, A.T, B.T, Ct, Wt, t).T
     return balance(B, A)
 
 

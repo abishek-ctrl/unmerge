@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
+import torch
 
-from unmerge import matrix
+from unmerge import fit, matrix
 from unmerge.numbers import interval, round_to, to_float, unordered
 
 rng = np.random.default_rng(0)
@@ -148,3 +149,15 @@ def test_a_direction_barely_above_the_noise_is_found():
     ft = bits(to_float(base, "BF16") + (U * [200 * noise, 2 * noise]) @ V.T, "BF16")
     # rounding errors follow a pattern when the rank is tiny, so a few extra may turn up
     assert 2 <= matrix.pack_lowrank(base, "BF16", ft, "BF16").info["rank"] <= 6
+
+
+def test_fitting_in_parts_changes_nothing(monkeypatch):
+    base, ft, _ = merged(shape=(300, 200), seed=7)
+    mid, half = interval(ft, "BF16")
+    x = to_float(base, "BF16")
+    D, C, H = (torch.from_numpy(v) for v in (to_float(ft, "BF16") - x, mid - x, half))
+    B, A = (v[:, :4] if v.shape[0] == 300 else v[:4] for v in fit.spectrum(D, H, 100)[:2])
+    B1, A1 = fit.refine(B, A, C, H)
+    monkeypatch.setattr(fit, "PART", 5000)
+    B2, A2 = fit.refine(B, A, C, H)
+    assert torch.allclose(B1 @ A1, B2 @ A2, rtol=0, atol=1e-10)
