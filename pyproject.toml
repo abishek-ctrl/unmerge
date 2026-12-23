@@ -16,7 +16,12 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = ["numpy>=1.26"]
@@ -27,6 +32,11 @@ hub = ["huggingface_hub>=0.30"]
 
 [project.scripts]
 unmerge = "unmerge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abishek-ctrl/unmerge"
+Repository = "https://github.com/abishek-ctrl/unmerge"
+Issues = "https://github.com/abishek-ctrl/unmerge/issues"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.9", "torch>=2.4", "transformers>=5.0", "peft>=0.15", "safetensors>=0.5", "huggingface_hub>=0.30"]
