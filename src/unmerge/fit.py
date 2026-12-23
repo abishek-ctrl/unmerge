@@ -18,6 +18,17 @@ Tensor = torch.Tensor
 PART = 1 << 23  # entries of the matrix worked on at once
 
 
+def _leading(S: Tensor, k: int, gen: torch.Generator) -> tuple[Tensor, Tensor, Tensor]:
+    """The k largest singular values and their vectors, by random projection."""
+    Q = S @ torch.randn(S.shape[1], k, generator=gen, dtype=S.dtype, device=S.device)
+    for _ in range(3):
+        Q = torch.linalg.qr(S.T @ torch.linalg.qr(Q).Q).Q
+        Q = S @ Q
+    Q = torch.linalg.qr(Q).Q
+    U, s, Vt = (v.to(S) for v in torch.linalg.svd((Q.T @ S).cpu(), full_matrices=False))
+    return Q @ U, s, Vt
+
+
 def spectrum(D: Tensor, H: Tensor, most: int, seed: int = 0) -> tuple[Tensor, Tensor, Tensor, int]:
     """Leading singular vectors of D after scaling the rounding noise even, and how many stand out.
 
@@ -33,19 +44,24 @@ def spectrum(D: Tensor, H: Tensor, most: int, seed: int = 0) -> tuple[Tensor, Te
     small = min(D.shape)
     k = min(48, small)
     gen = torch.Generator(D.device).manual_seed(seed)
+    drawn = False
     while True:
-        Q = S @ torch.randn(S.shape[1], k, generator=gen, dtype=S.dtype, device=S.device)
-        for _ in range(3):
-            Q = torch.linalg.qr(S.T @ torch.linalg.qr(Q).Q).Q
-            Q = S @ Q
-        Q = torch.linalg.qr(Q).Q
-        U, s, Vt = (v.to(S) for v in torch.linalg.svd((Q.T @ S).cpu(), full_matrices=False))
+        U, s, Vt = _leading(S, k, gen)
         rank = int((s > 1.15 * floor).sum())
+        if rank and not drawn and s[rank - 1] < 4 * floor:
+            # weak directions: a few coarse entries can lift the noise above the formula, so draw
+            # rounding errors of exactly these sizes and look
+            drawn = True
+            errors = torch.rand(H.shape, generator=gen, dtype=H.dtype, device=H.device)
+            errors = errors.mul_(2).sub_(1).mul_(H).div_(rows[:, None]).div_(cols)
+            floor = torch.maximum(floor, _leading(errors, k, gen)[1][0])
+            del errors
+            rank = int((s > 1.15 * floor).sum())
         if rank < 0.7 * k or k == small or k > 1.5 * most:
             break
         k = min(2 * k, small)
     q = s.sqrt()
-    return (Q @ U) * q * rows[:, None], q[:, None] * Vt * cols, s / floor, rank
+    return U * q * rows[:, None], q[:, None] * Vt * cols, s / floor, rank
 
 
 def _gram(w: Tensor, M: Tensor) -> Tensor:

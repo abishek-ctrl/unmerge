@@ -154,6 +154,19 @@ def test_a_direction_barely_above_the_noise_is_found():
     assert 2 <= matrix.pack_lowrank(base, "BF16", ft, "BF16").info["rank"] <= 6
 
 
+def test_uneven_rounding_noise_is_not_taken_for_signal():
+    """A few large weights among small ones round coarsely, which looks like extra directions."""
+    r = np.random.default_rng(8)
+    shape = (400, 600)
+    large = np.where(r.random(shape) < 0.002, 60, 1)
+    base = bits(r.normal(0, 0.0005, shape) * large, "BF16")
+    update = 0.0005 * r.normal(size=(400, 4)) @ r.normal(size=(4, 600))
+    ft = bits(to_float(base, "BF16") + update, "BF16")
+    p = matrix.pack_lowrank(base, "BF16", ft, "BF16")
+    assert p.info["rank"] == 4
+    assert same(p, base, ft, "BF16", "BF16")
+
+
 def test_unpacking_never_holds_the_matrix_in_float64(monkeypatch):
     """A 7B model has matrices of 59 million entries: 470 MB for every copy in float64."""
     monkeypatch.setattr(matrix, "BLOCK", 100_001)  # starts and ends in the middle of a row
