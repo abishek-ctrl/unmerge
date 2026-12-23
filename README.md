@@ -98,6 +98,6 @@ Unpacking needs only NumPy. Packing needs PyTorch; add `--device cuda` or `--dev
 
 72 tests: every 16-bit pattern through the number code, rounding compared with PyTorch, damaged files, wrong bases, and a real PEFT merge rebuilt byte for byte. `benchmarks/summary.py` prints the numbers quoted here from the raw results in `benchmarks/results`.
 
-To repeat them: `uv sync --group bench`, download a base and a model from `benchmarks/models.py`, then `python benchmarks/run.py BASE_FOLDER MODEL_FOLDER MODEL_ID mps`.
+To repeat them: `uv sync --group bench`, download a base and a model from `benchmarks/models.py`, then `python benchmarks/run.py BASE_FOLDER MODEL_FOLDER MODEL_ID mps`. For models too large for your disk, `python benchmarks/stream.py BASE_ID MODEL_ID mps` downloads, packs, rebuilds and deletes one piece at a time, and goes on where it was stopped.
 
 MIT licence.
