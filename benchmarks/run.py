@@ -10,10 +10,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-import zstandard
+import rivals
 
 from unmerge import matrix, pack, summary, unpack
-from unmerge.checkpoint import FLOATS, Base
+from unmerge.checkpoint import Base
 
 base, model, name = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]), sys.argv[3]
 device = sys.argv[4] if len(sys.argv) > 4 else "cpu"
@@ -46,44 +46,10 @@ old, new = Base(base), Base(file)
 changed = [r["name"] for f in index["files"] for r in f.get("tensors", []) if r["mode"] != "same"]
 
 
-def rival(k):
-    e = new.tensors[k]
-    size = lambda x: len(zstandard.ZstdCompressor(level=12).compress(x))  # noqa: E731
-    src = old.match(e) if e.dtype in FLOATS else None
-    if src is None or src.shape != e.shape:
-        return (size(e.data.tobytes()),) * 3
-    total = np.zeros(4)
-    x, w = e.bits().ravel(), src.bits().ravel()
-    for i in range(0, x.size, 2**25):  # in parts, or the embedding alone needs several GB
-        new_part, old_part = x[i : i + 2**25], w[i : i + 2**25]
-        same_type = (
-            old_part
-            if src.dtype == e.dtype
-            else np.concatenate(
-                [
-                    matrix.unordered(
-                        matrix._based(old_part[j : j + 2**22], src.dtype, e.dtype)[1], e.dtype
-                    )
-                    for j in range(0, old_part.size, 2**22)
-                ]
-            )
-        )
-        xor = np.bitwise_xor(new_part, same_type)
-        planes = (
-            xor.view(np.uint8).reshape(-1, xor.itemsize).T.tobytes()
-        )  # high bytes together, low bytes together
-        total += [
-            size(new_part.tobytes()),
-            size(xor.tobytes()),
-            size(planes),
-            len(matrix.pack_diff(old_part, src.dtype, new_part, e.dtype).data),
-        ]
-    return int(total[0]), int(total[1:3].min()), int(total[3])
-
-
 t = time.time()
 with ThreadPoolExecutor(3) as pool:
-    sizes = np.array(list(pool.map(rival, changed))).reshape(-1, 3).sum(0)
+    found = pool.map(lambda k: rivals.sizes(old.match(new.tensors[k]), new.tensors[k]), changed)
+    sizes = np.array(list(found)).reshape(-1, 3).sum(0)
 row |= {
     "zstd": int(sizes[0]),
     "xor_zstd": int(sizes[1]),
