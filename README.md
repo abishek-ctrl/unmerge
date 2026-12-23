@@ -17,7 +17,7 @@ $ unmerge show my.unmerge
 my.unmerge: 988.1 MB -> 20.6 MB (47.9x smaller)
     122 tensors unchanged          272.4 MB -> 0 B
     168 tensors low-rank change    715.7 MB -> 20.6 MB
-  ranks: 16 (163x), 17 (2x), 19 (2x), 20 (1x)
+  ranks: 16 (168x)
 ```
 
 ## Results
@@ -26,27 +26,28 @@ Real models from the Hub, whole checkpoints, sizes in MB. They are the first one
 
 | model | rank | original | XOR + zstd | integer difference | **unmerge** | vs best rival |
 |---|---|---|---|---|---|---|
-| [Mattimax/DAC5.8-0.5B](https://huggingface.co/Mattimax/DAC5.8-0.5B) | 32 | 988 | 286 | 208 | **28.2** | 7.4x |
+| [Mattimax/DAC5.8-0.5B](https://huggingface.co/Mattimax/DAC5.8-0.5B) | 32 | 988 | 286 | 208 | **28.3** | 7.4x |
 | [McK41/vesta-2.2](https://huggingface.co/McK41/vesta-2.2) | 32 | 988 | 332 | 259 | **30.8** | 8.4x |
 | [Nanthasit/sakthai-context-0.5b-merged-v8](https://huggingface.co/Nanthasit/sakthai-context-0.5b-merged-v8) | 16 | 988 | 523 | 453 | **20.6** | 22.0x |
 | [MubitLabs/Mubit-Browser-Qwen3-0.6B-RouterGuard](https://huggingface.co/MubitLabs/Mubit-Browser-Qwen3-0.6B-RouterGuard) | 32 | 1,192 | 337 | 241 | **32.9** | 7.3x |
-| [sengtha/Qwen3-0.6B-khm-ft3](https://huggingface.co/sengtha/Qwen3-0.6B-khm-ft3) | 16 | 948 | 519 | 433 | **75.9** | 5.7x |
+| [sengtha/Qwen3-0.6B-khm-ft3](https://huggingface.co/sengtha/Qwen3-0.6B-khm-ft3) | 16 | 948 | 519 | 433 | **76.0** | 5.7x |
 | [ipartzix/qwen3-0.6b-banking77-v1](https://huggingface.co/ipartzix/qwen3-0.6b-banking77-v1) | 16 | 1,192 | 562 | 463 | **22.7** | 20.4x |
-| [Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2](https://huggingface.co/Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2) | 16 | 2,472 | 1,226 | 1,072 | **28.6** | 37.6x |
-| [mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C](https://huggingface.co/mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C) | 16 | 2,472 | 513 | 303 | **19.9** | 15.3x |
+| [Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2](https://huggingface.co/Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2) | 16 | 2,472 | 1,226 | 1,072 | **28.6** | 37.5x |
+| [mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C](https://huggingface.co/mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C) | 16 | 2,472 | 513 | 303 | **19.9** | 15.2x |
+| [kodetr/stunting-7B-Mistral-v2](https://huggingface.co/kodetr/stunting-7B-Mistral-v2) | 8 | 14,496 | 8,826 | 7,751 | **65.8** | 118x |
 | [kaushik-harsh-99/Math-Instruct-v1](https://huggingface.co/kaushik-harsh-99/Math-Instruct-v1) | full fine-tune | 1,192 | 701 | 596 | **596** | 1.0x |
 | [faridbagheri/qwen3-0.6b-masakhapos-yoruba-full-ft](https://huggingface.co/faridbagheri/qwen3-0.6b-masakhapos-yoruba-full-ft) | full fine-tune | 1,192 | 191 | 92.3 | **92.3** | 1.0x |
 
-On the eight merged LoRAs unmerge is 5.7 to 38 times smaller than the best lossless rival (median 11.8x) and 12 to 124 times smaller than the original file. `Qwen3-0.6B-khm-ft3` also has a trimmed vocabulary; 54 of its 76 MB are the embedding table, which no longer lines up with the base. On full fine-tunes it is no better and no worse than its fallback.
+On the nine merged LoRAs unmerge is 5.7 to 118 times smaller than the best lossless rival (median 15.2x) and 12 to 220 times smaller than the original file. The 7B model is an easy case: its rank is 8, while nine of the other twelve merged LoRAs the survey found for that base have rank 16. `Qwen3-0.6B-khm-ft3` also has a trimmed vocabulary; 54 of its 76 MB are the embedding table, which no longer lines up with the base. On full fine-tunes it is no better and no worse than its fallback.
 
 - **XOR + zstd** is the method of [ZipLLM's BitX](https://arxiv.org/abs/2505.06252): XOR with the base, then zstd (level 12, best of plain and split byte planes).
 - **Integer difference** is the approach of [FM-Delta](https://proceedings.neurips.cc/paper_files/paper/2024/hash/7b75a7339dfb256ee4b4bec028a6890b-Abstract-Conference.html) and [ULPack](https://arxiv.org/abs/2610.14184): how many representable numbers apart the two weights are, entropy-coded given the size of the base weight. This is my implementation, not theirs. It is also what unmerge falls back to when a change is not low rank.
 
 Against [baguet-rewind](https://github.com/soilore/baguet-rewind), on the LoRA workload its README publishes (regenerated from the same seed; I did not run the package): it reports 453 KB, unmerge needs **32.7 KB**.
 
-**Is the fit worth it?** A plain SVD of the difference, which is how adapters are usually extracted, plus the same corrections needs 1.4 to 3.6 times the space. It leaves 10 to 20% of the weights one or more steps off; the interval fit leaves 2 to 9% (averaged over matrices).
+**Is the fit worth it?** A plain SVD of the difference, which is how adapters are usually extracted, plus the same corrections needs 1.4 to 4.0 times the space. It leaves 5 to 19% of the weights one or more steps off; the interval fit leaves 0.3 to 9% (averaged over matrices).
 
-**Time**, on an M1 Pro laptop (`--device mps`): the 1 GB models pack in 3 to 5 minutes and unpack, with all checks, in 32 to 51 seconds. The 2.5 GB Llama models took 5 minutes and 1 minute.
+**Time**, on an M1 Pro laptop (`--device mps`): the 1 GB models pack in 3 to 5 minutes and unpack, with all checks, in 35 to 59 seconds. The 2.5 GB Llama models took under 6 minutes and about 70 seconds, the 7B model 37 minutes and 8.5 minutes. The laptop was also in use for other work, and the models were packed in pieces of about 250 MB (`benchmarks/stream.py`), because its disk could not hold the largest ones.
 
 ### How common are merged LoRAs?
 
@@ -96,7 +97,7 @@ uv sync && uv run pytest
 
 Unpacking needs only NumPy. Packing needs PyTorch; add `--device cuda` or `--device mps` to speed up the fit.
 
-72 tests: every 16-bit pattern through the number code, rounding compared with PyTorch, damaged files, wrong bases, and a real PEFT merge rebuilt byte for byte. `benchmarks/summary.py` prints the numbers quoted here from the raw results in `benchmarks/results`.
+77 tests: every 16-bit pattern through the number code, rounding compared with PyTorch, damaged files, wrong bases, and a real PEFT merge rebuilt byte for byte. `benchmarks/summary.py` prints the numbers quoted here from the raw results in `benchmarks/results`.
 
 To repeat them: `uv sync --group bench`, download a base and a model from `benchmarks/models.py`, then `python benchmarks/run.py BASE_FOLDER MODEL_FOLDER MODEL_ID mps`. For models too large for your disk, `python benchmarks/stream.py BASE_ID MODEL_ID mps` downloads, packs, rebuilds and deletes one piece at a time, and goes on where it was stopped.
 
