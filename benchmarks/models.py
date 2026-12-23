@@ -15,6 +15,8 @@ LOW = {
         "Zack-Z/llama32_1bi_CoTsft_rs0_1_5cut_gem3all_e2",
         "mlkro/Llama-3.2-1B-Instruct-EN-SynthDolly-2C",
     ],
+    # 14.5 GB each: use stream.py, which never holds the whole files
+    "mistralai/Mistral-7B-Instruct-v0.3": ["kodetr/stunting-7B-Mistral-v2"],
 }
 OTHER = {
     "Qwen/Qwen3-0.6B": [

@@ -1,0 +1,34 @@
+{
+ "model": "kodetr/stunting-7B-Mistral-v2",
+ "revision": "d96838d5812ee9e03159b53133e02099dd50d1ea",
+ "base": "mistralai/Mistral-7B-Instruct-v0.3",
+ "base_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "device": "mps",
+ "pieces": 67,
+ "bytes": 14496080928,
+ "pack_s": 2213.8,
+ "packed": 65843516,
+ "unpack_s": 510.2,
+ "identical": true,
+ "modes": {
+  "same": {
+   "tensors": 67,
+   "raw": 537403392,
+   "packed": 0
+  },
+  "lowrank": {
+   "tensors": 224,
+   "raw": 13958643712,
+   "packed": 65755683
+  }
+ },
+ "ranks": {
+  "8": 224
+ },
+ "zstd": 10628630419.0,
+ "xor_zstd": 8825970597.0,
+ "ordered_diff": 7750707350.0,
+ "svd_over_fit": 3.362,
+ "wrong_svd": 0.0548,
+ "wrong_fit": 0.0034
+}
