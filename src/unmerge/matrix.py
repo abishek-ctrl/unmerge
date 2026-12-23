@@ -94,6 +94,9 @@ class Factors:
         most = (np.abs(self.b).max(0) * np.abs(self.a).max(1) * w).sum()
         return bool(most < 2.0**52)
 
+    def rows(self, which: slice | np.ndarray) -> Factors:
+        return Factors(self.b[which], self.a, self.pb, self.pa)
+
     def product(self) -> np.ndarray:
         """B A in float64. Exact, so it is the same with any BLAS, order or thread count."""
         return np.ldexp(self.b.astype(np.float64), self.pb) @ np.ldexp(
@@ -160,12 +163,19 @@ def _predict(y: np.ndarray, dtype: str, typical: int) -> tuple[np.ndarray, np.nd
 CONTEXTS = SCALES * (len(EDGES) + 1)
 
 
-def _corrections(y: np.ndarray, target: np.ndarray, dtype: str, typical: int) -> list[bytes]:
-    parts = []
-    for s in _blocks(y.size):
-        n, side, context = _predict(y[s], dtype, typical)
-        parts.append(coder.encode((target[s] - n) * side, context, CONTEXTS))
-    return parts
+def _correct(y: np.ndarray, target: np.ndarray, dtype: str, typical: int) -> tuple[bytes, int]:
+    """The coded misses of the prediction, and how many there are."""
+    n, side, context = _predict(y, dtype, typical)
+    miss = target - n
+    return coder.encode(miss * side, context, CONTEXTS), int(np.count_nonzero(miss))
+
+
+def _sum(base: np.ndarray, base_dtype: str, f: Factors, s: slice) -> np.ndarray:
+    """base + B A for the entries s of the flattened matrix. Exact, so any split gives the same."""
+    n = base.shape[1]
+    a, b = s.start // n, -(-s.stop // n)
+    y = to_float(base[a:b], base_dtype) + f.rows(slice(a, b)).product()
+    return y.ravel()[s.start - a * n : s.stop - a * n]
 
 
 def pack_lowrank(
@@ -182,27 +192,40 @@ def pack_lowrank(
     from .fit import balance, refine, spectrum
 
     m, n = new.shape
-    x, t = to_float(base, base_dtype), to_float(new, dtype)
-    if min(m, n) < 8 or new.size > LARGEST or not (np.isfinite(x).all() and np.isfinite(t).all()):
+    if min(m, n) < 8 or new.size > LARGEST:
         return None
-    mid, half = interval(new, dtype)
     kind = torch.float64 if dtype == "F32" else torch.float32
     if kind == torch.float64 and str(device).startswith("mps"):
         device = "cpu"  # Apple GPUs have no float64
-    D, C, H = (torch.from_numpy(v).to(device, kind) for v in (t - x, mid - x, half))
+    # the change, the centre and the half width of the interval it must lie in
+    D, C, H = (torch.empty(new.size, dtype=kind) for _ in range(3))
+    steps = np.empty(new.size, np.int16)
+    for s in _blocks(new.size):  # in float64 the whole matrix would need several GB
+        x, t = to_float(base.ravel()[s], base_dtype), to_float(new.ravel()[s], dtype)
+        if not (np.isfinite(x).all() and np.isfinite(t).all()):
+            return None
+        mid, half = interval(new.ravel()[s], dtype)
+        for part, v in ((D, t - x), (C, mid - x), (H, half)):
+            part[s] = torch.from_numpy(v)
+        steps[s] = step_exponent(t, dtype)
+    typical = int(np.median(steps))
+    D, C, H = (v.view(m, n).to(device) for v in (D, C, H))
     most = int(0.35 * min(m, n))
     B, A, _, rank = spectrum(D, H, most)
+    del D
     if not 1 <= rank <= most:
         return None
     B, A = refine(*balance(B[:, :rank], A[:rank]), C, H, rounds)
     B, A = B.cpu().double().numpy(), A.cpu().double().numpy()
+    del C, H
+    if str(device).startswith("mps"):
+        torch.mps.empty_cache()  # the memory is shared with the rest of the machine
     if not (np.isfinite(B).all() and np.isfinite(A).all()):
         return None
 
-    target = ordered(new, dtype)
-    typical = int(np.median(step_exponent(t, dtype)))
     # finer factors cost bits and save corrections: try a few settings on a sample of the rows
     rows = np.random.default_rng(0).permutation(m)[: max(64, min(m, 2**19 // n))]
+    some, target = to_float(base[rows], base_dtype), ordered(new[rows], dtype).ravel()
     cost: dict[int, tuple[float, Factors]] = {}
 
     def attempt(k: int) -> float:
@@ -211,9 +234,9 @@ def pack_lowrank(
             if k < 0 or not f.exact():
                 cost[k] = (math.inf, f)
             else:
-                y = x[rows] + Factors(f.b[rows], f.a, f.pb, f.pa).product()
-                fix = _corrections(y.ravel(), target[rows].ravel(), dtype, typical)
-                cost[k] = (f.bits() / 8 + sum(map(len, fix)) * m / len(rows), f)
+                y = some + f.rows(rows).product()
+                fix, _ = _correct(y.ravel(), target, dtype, typical)
+                cost[k] = (f.bits() / 8 + len(fix) * m / len(rows), f)
         return cost[k][0]
 
     k = 6
@@ -224,11 +247,15 @@ def pack_lowrank(
     if not math.isfinite(cost[k][0]):
         return None
     f = cost[k][1]
-    y = x + f.product()
-    wrong = float((round_to(y, dtype)[0] != target).mean())
-    fix = _corrections(y.ravel(), target.ravel(), dtype, typical)
+    fix, wrong = [], 0
+    for s in _blocks(new.size):
+        part = _correct(
+            _sum(base, base_dtype, f, s), ordered(new.ravel()[s], dtype), dtype, typical
+        )
+        fix.append(part[0])
+        wrong += part[1]
     head = struct.pack("<h", typical)
-    info = {"rank": rank, "wrong": round(wrong, 5), "factors": f.bits() / 8}
+    info = {"rank": rank, "wrong": round(wrong / new.size, 5), "factors": f.bits() / 8}
     return Packed("lowrank", _join([head, *_pack_factors(f), *fix]), info)
 
 
@@ -240,12 +267,11 @@ def _unpack_lowrank(p: Packed, base: np.ndarray, base_dtype: str, dtype: str) ->
     parts = _cut(memoryview(p.data))
     typical = struct.unpack("<h", parts[0])[0]
     f = _unpack_factors(parts[1:4], base.shape)
-    y = (to_float(base, base_dtype) + f.product()).ravel()
-    out = []
-    for s, part in zip(_blocks(y.size), parts[4:], strict=True):
-        n, side, context = _predict(y[s], dtype, typical)
-        out.append(unordered(n + side * coder.decode(part, context, CONTEXTS), dtype))
-    return np.concatenate(out).reshape(base.shape)
+    out = np.empty(base.size, np.uint16 if WIDTH[dtype] == 2 else np.uint32)
+    for s, part in zip(_blocks(base.size), parts[4:], strict=True):
+        n, side, context = _predict(_sum(base, base_dtype, f, s), dtype, typical)
+        out[s] = unordered(n + side * coder.decode(part, context, CONTEXTS), dtype)
+    return out.reshape(base.shape)
 
 
 # ---- one tensor --------------------------------------------------------------------------------

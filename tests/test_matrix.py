@@ -1,9 +1,12 @@
+import struct
+import tracemalloc
+
 import numpy as np
 import pytest
 import torch
 
 from unmerge import fit, matrix
-from unmerge.numbers import interval, round_to, to_float, unordered
+from unmerge.numbers import interval, ordered, round_to, to_float, unordered
 
 rng = np.random.default_rng(0)
 
@@ -149,6 +152,30 @@ def test_a_direction_barely_above_the_noise_is_found():
     ft = bits(to_float(base, "BF16") + (U * [200 * noise, 2 * noise]) @ V.T, "BF16")
     # rounding errors follow a pattern when the rank is tiny, so a few extra may turn up
     assert 2 <= matrix.pack_lowrank(base, "BF16", ft, "BF16").info["rank"] <= 6
+
+
+def test_unpacking_never_holds_the_matrix_in_float64(monkeypatch):
+    """A 7B model has matrices of 59 million entries: 470 MB for every copy in float64."""
+    monkeypatch.setattr(matrix, "BLOCK", 100_001)  # starts and ends in the middle of a row
+    shape = (2000, 2500)
+    base = bits(rng.normal(0, 0.03, shape), "BF16")
+    f = matrix.quantise(rng.normal(size=(2000, 2)) / 50, rng.normal(size=(2, 2500)) / 50, 2.0**-18)
+    ft = bits(to_float(base, "BF16") + f.product(), "BF16")
+    fix = [
+        matrix._correct(
+            matrix._sum(base, "BF16", f, s), ordered(ft.ravel()[s], "BF16"), "BF16", -12
+        )
+        for s in matrix._blocks(base.size)
+    ]
+    assert not any(wrong for _, wrong in fix)
+    parts = [struct.pack("<h", -12), *matrix._pack_factors(f), *(data for data, _ in fix)]
+    p = matrix.Packed("lowrank", matrix._join(parts))
+    tracemalloc.start()
+    out = matrix.unpack(p, base, "BF16", "BF16")
+    most = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert np.array_equal(out, ft)
+    assert most < 12 * base.size  # two copies would already be 16
 
 
 def test_fitting_in_parts_changes_nothing(monkeypatch):
