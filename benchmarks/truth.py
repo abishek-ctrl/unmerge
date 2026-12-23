@@ -4,11 +4,9 @@ python benchmarks/truth.py            ->  results/truth.json
 """
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
-import requests
 import torch
 from huggingface_hub import snapshot_download
 from peft import PeftModel
@@ -17,31 +15,26 @@ from transformers import AutoModelForCausalLM
 from unmerge import matrix
 from unmerge.numbers import to_float
 
-BASE, WANT = "Qwen/Qwen2.5-0.5B-Instruct", 3
+BASE = "Qwen/Qwen2.5-0.5B-Instruct"
+# The first three usable LoRAs in a random order of the 1,000 newest adapters for this base on
+# 2026-12-22, and one that came up a day later, when new uploads had changed the order.
+ADAPTERS = [
+    "dilkushsingh/qwen2.5-0.5b-nlp2bash-LoRA",
+    "MadB0i/astrotrust-qwen2.5-0.5b-lora",
+    "MuQianyu/qwen2.5-0.5B_lora16_spin1",
+    "JNewham/Qwen2.5-0.5B-Instruct-sft_think",
+]
 device = "mps" if torch.backends.mps.is_available() else "cpu"
-listed = requests.get(
-    f"https://huggingface.co/api/models?filter=base_model:adapter:{BASE}&sort=createdAt&direction=-1&limit=1000",
-    timeout=60,
-).json()
-ids = sorted(m["id"] for m in listed)
-ids = [ids[i] for i in np.random.default_rng(0).permutation(len(ids))]
 bits = lambda t: t.contiguous().view(torch.uint16).numpy()  # noqa: E731
 out = {}
-for name in ids:
-    if len(out) == WANT:
-        break
-    try:
-        path = snapshot_download(
-            name, allow_patterns=["adapter_config.json", "adapter_model.safetensors"]
-        )
-        cfg = json.loads((Path(path) / "adapter_config.json").read_text())
-        if cfg.get("peft_type") != "LORA" or cfg.get("use_dora") or cfg["r"] > 64:
-            continue
-        model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16)
-        peft = PeftModel.from_pretrained(model, path)
-    except Exception as e:
-        print("skipped", name, type(e).__name__, file=sys.stderr)
-        continue
+for name in ADAPTERS:
+    path = snapshot_download(
+        name, allow_patterns=["adapter_config.json", "adapter_model.safetensors"]
+    )
+    cfg = json.loads((Path(path) / "adapter_config.json").read_text())
+    peft = PeftModel.from_pretrained(
+        AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.bfloat16), path
+    )
     layers = {
         k: m for k, m in peft.named_modules() if hasattr(m, "lora_A") and "default" in m.lora_A
     }
@@ -75,6 +68,8 @@ for name in ids:
             if p is None:
                 row[label] = None
                 continue
+            if not np.array_equal(matrix.unpack(p, before[k], "BF16", "BF16"), after):
+                raise SystemExit(f"{name}: {k} was not rebuilt exactly")
             f = matrix.factors_of(p, after.shape)
             row |= {
                 "rank": p.info["rank"],
@@ -82,8 +77,6 @@ for name in ids:
                 label + "_wrong": p.info["wrong"],
             }
         rows.append(row)
-    if not rows:
-        continue
     out[name] = rows
     found = [r for r in rows if r["fit"] is not None and r["svd"] is not None]
     med = lambda f, found=found: float(np.median([f(r) for r in found]))  # noqa: E731

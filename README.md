@@ -79,7 +79,7 @@ Thirty random fine-tunes of each of seven popular bases (29 for Mistral), checke
 - It needs the exact base model that was used. Every base tensor is checked before it is used.
 - Full fine-tunes are not low rank. They still pack losslessly, but no better than the methods above.
 - Two LoRAs merged one after the other look like one of higher rank. If there was a cast in between, or the merge went through a quantised base, the fit gets worse and corrections grow.
-- **The exported adapter is as good as the rounding allows, and no better.** On three public adapters merged with PEFT in bf16 (`benchmarks/truth.py`), the recovered update was off by 0.10%, 0.20% and 34%; plain SVD at the same rank gives 0.25%, 1.2% and 44%. The third adapter had changed the weights by only 0.15%, mostly less than one rounding step. What rounding erased cannot be recovered. The rebuilt checkpoint is exact in all cases.
+- **The exported adapter is as good as the rounding allows, and no better.** On four public adapters merged with PEFT in bf16 (`benchmarks/truth.py`, twelve matrices each), the recovered update was off by 0.10%, 0.20%, 0.77% and 34%; plain SVD at the same rank gives 0.25%, 1.2%, 2.6% and 44%. The last adapter had changed the weights by only 0.15%, mostly less than one rounding step. What rounding erased cannot be recovered. The merged weights are rebuilt exactly in all cases.
 - The rank it reports can be a few too high, mostly for weak updates of rank 1, whose rounding errors form patterns of their own. That costs a little space and nothing else.
 - Works on BF16, F16 and F32 safetensors. Quantised checkpoints (GPTQ, GGUF) are not supported. Matrices above 67 million entries are never treated as low rank.
 
