@@ -217,3 +217,13 @@ def test_high_ranks_are_fitted_in_smaller_parts(monkeypatch):
     B2, A2 = fit.refine(B[:, :30], A[:30], C, H, 4)
     assert max(sizes) <= 50_000  # one table per row, each rank x rank
     assert torch.allclose(B1 @ A1, B2 @ A2, rtol=0, atol=1e-10)
+
+
+def test_no_fit_when_the_factors_alone_cost_more_than_the_difference(monkeypatch):
+    base, _, _ = merged(shape=(300, 300))
+    x = to_float(base, "BF16")
+    x[:90] += rng.normal(0, 0.002, (90, 300))  # rank 90, but only these rows have changed
+    ft = bits(x, "BF16")
+    monkeypatch.setattr(fit, "refine", lambda *a: pytest.fail("fitted for nothing"))
+    p = matrix.pack(base, "BF16", ft, "BF16")
+    assert p.mode == "diff" and same(p, base, ft, "BF16", "BF16")

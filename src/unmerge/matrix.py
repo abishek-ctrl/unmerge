@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import math
 import struct
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import cache
 
 import numpy as np
 
@@ -185,8 +187,9 @@ def pack_lowrank(
     dtype: str,
     rounds: int = 16,
     device: str = "cpu",
+    worth: Callable[[float], bool] = lambda size: True,
 ) -> Packed | None:
-    """None if the change does not look low rank."""
+    """None if the change is not low rank, or if factors of that many bytes are not worth it."""
     import torch  # only packing needs it
 
     from .fit import balance, refine, spectrum
@@ -215,7 +218,14 @@ def pack_lowrank(
     del D
     if not 1 <= rank <= most:
         return None
-    B, A = refine(*balance(B[:, :rank], A[:rank]), C, H, rounds)
+    B, A = B[:, :rank], A[:rank]
+    # the least the factors can take: in practice they are never stored coarser than this
+    coarse = quantise(
+        B.cpu().double().numpy(), A.cpu().double().numpy(), math.ldexp(1.0, typical - 2)
+    )
+    if not worth(coarse.bits() / 8):
+        return None
+    B, A = refine(*balance(B, A), C, H, rounds)
     B, A = B.cpu().double().numpy(), A.cpu().double().numpy()
     del C, H
     if str(device).startswith("mps"):
@@ -295,11 +305,14 @@ def pack(
         for s in _blocks(new.size)
     ):
         return Packed("same")
-    low = pack_lowrank(base, base_dtype, new, dtype, rounds, device) if new.ndim == 2 else None
+    diff = cache(lambda: pack_diff(base.ravel(), base_dtype, new.ravel(), dtype))
+    low = None
+    if new.ndim == 2:  # at a quarter of a bit per weight there is no need to look at the other way
+        worth = lambda size: 32 * size < new.size or size < len(diff().data)  # noqa: E731
+        low = pack_lowrank(base, base_dtype, new, dtype, rounds, device, worth)
     if low is not None and 8 * len(low.data) < new.size:  # below 1 bit per weight: no contest
         return low
-    diff = pack_diff(base.ravel(), base_dtype, new.ravel(), dtype)
-    return low if low is not None and len(low.data) < len(diff.data) else diff
+    return low if low is not None and len(low.data) < len(diff().data) else diff()
 
 
 def unpack(p: Packed, base: np.ndarray, base_dtype: str, dtype: str) -> np.ndarray:
