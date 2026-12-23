@@ -45,6 +45,9 @@ bench = ["zstandard>=0.23", "requests>=2.32"]
 [tool.uv]
 default-groups = ["dev"]
 
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/unmerge"]
 
